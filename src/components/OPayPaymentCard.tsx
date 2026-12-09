@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Copy, Check, MessageSquare, ShieldCheck, ArrowUpRight, Landmark } from 'lucide-react';
 import { PAYMENT_ACCOUNT, SITE_CONFIG } from '../config/site';
 
@@ -18,6 +18,8 @@ export const OPayPaymentCard: React.FC<OPayPaymentCardProps> = ({
   compact = false,
 }) => {
   const [copied, setCopied] = useState(false);
+  const [copyStatusText, setCopyStatusText] = useState<'idle' | 'copied' | 'selected'>('idle');
+  const accountSpanRef = useRef<HTMLSpanElement>(null);
 
   const handleCopyAccount = async () => {
     const account = PAYMENT_ACCOUNT.accountNumber;
@@ -42,6 +44,7 @@ export const OPayPaymentCard: React.FC<OPayPaymentCardProps> = ({
       document.body.appendChild(textarea);
       textarea.focus();
       textarea.select();
+      textarea.setSelectionRange(0, account.length);
       try {
         didCopy = document.execCommand('copy');
       } catch {
@@ -52,7 +55,19 @@ export const OPayPaymentCard: React.FC<OPayPaymentCardProps> = ({
 
     if (didCopy) {
       setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
+      setCopyStatusText('copied');
+      setTimeout(() => {
+        setCopied(false);
+        setCopyStatusText('idle');
+      }, 2500);
+    } else if (accountSpanRef.current && window.getSelection) {
+      const selection = window.getSelection();
+      const range = document.createRange();
+      range.selectNodeContents(accountSpanRef.current);
+      selection?.removeAllRanges();
+      selection?.addRange(range);
+      setCopyStatusText('selected');
+      setTimeout(() => setCopyStatusText('idle'), 3000);
     }
   };
 
@@ -96,7 +111,7 @@ export const OPayPaymentCard: React.FC<OPayPaymentCardProps> = ({
           <div className="flex flex-wrap items-center justify-between gap-2 py-2 border-y border-slate-800/80">
             <span className="text-slate-400">Account Number:</span>
             <div className="flex items-center gap-2.5 flex-wrap">
-              <span className="text-embergold font-black text-base sm:text-lg tracking-wider select-all">
+              <span ref={accountSpanRef} className="text-embergold font-black text-base sm:text-lg tracking-wider select-all">
                 {PAYMENT_ACCOUNT.accountNumber}
               </span>
               <button
@@ -113,6 +128,11 @@ export const OPayPaymentCard: React.FC<OPayPaymentCardProps> = ({
                   <>
                     <Check className="w-3.5 h-3.5" />
                     Copied!
+                  </>
+                ) : copyStatusText === 'selected' ? (
+                  <>
+                    <Copy className="w-3.5 h-3.5" />
+                    Tap Copy
                   </>
                 ) : (
                   <>

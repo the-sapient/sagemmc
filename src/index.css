@@ -11,3 +11,12 @@
   --color-embergold: #C49A3C;
 }
 
+@layer base {
+  html,
+  body {
+    background-color: #0A0A0F;
+    color: #F0EDE6;
+    overflow-x: hidden;
+  }
+}
+

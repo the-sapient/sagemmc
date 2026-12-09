@@ -66,10 +66,10 @@ export const HomeView: React.FC<HomeViewProps> = ({ onSwitchView, onOpenJoinModa
 
           {/* Core Master Headline */}
           <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white tracking-tight font-display max-w-5xl mx-auto leading-[1.12] mb-6 sm:mb-8">
-            Africa's Leading Community for <br className="hidden sm:inline" />
+            Africa's Leading Community for{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-embergold via-yellow-100 to-amber-400">
               Mastering Human Influence,
-            </span> <br className="hidden sm:inline" />
+            </span>{' '}
             Psychology, Marketing, Persuasion &amp; Business Growth
           </h1>
 
