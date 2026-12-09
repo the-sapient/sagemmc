@@ -8,6 +8,7 @@ import { DynamicIcon } from './DynamicIcon';
 import { FAQSection } from './FAQSection';
 import { TestimonialGrid } from './TestimonialGrid';
 import { MMCProductView } from './MMCProductView';
+import { AffiliateStructureProductView } from './AffiliateStructureProductView';
 import { MysteriousPsychologyProductView } from './MysteriousPsychologyProductView';
 import { HTGProductView } from './HTGProductView';
 
@@ -20,6 +21,10 @@ interface ProductViewProps {
 export const ProductView: React.FC<ProductViewProps> = ({ product, onSwitchView, onOpenCheckout }) => {
   if (product.id === 'mystery-mastery') {
     return <MMCProductView product={product} onSwitchView={onSwitchView} onOpenCheckout={onOpenCheckout} />;
+  }
+
+  if (product.id === 'affiliate-structure') {
+    return <AffiliateStructureProductView product={product} onSwitchView={onSwitchView} onOpenCheckout={onOpenCheckout} />;
   }
 
   if (product.id === 'mysterious-psychology') {
@@ -177,7 +182,7 @@ export const ProductView: React.FC<ProductViewProps> = ({ product, onSwitchView,
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <span className="text-emerald-400 font-mono text-xs font-bold uppercase tracking-widest block mb-2">
-              ✨ THE FORGE COLLECTIVE BREAKTHROUGH
+              ✨ THE MYSTERY MASTERY BREAKTHROUGH
             </span>
             <h2 className="text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-4">
               {product.solutionSection.headline}
@@ -283,8 +288,8 @@ export const ProductView: React.FC<ProductViewProps> = ({ product, onSwitchView,
       {/* 6. SOCIAL PROOF (2-3 TESTIMONIALS) */}
       <TestimonialGrid 
         testimonials={product.testimonials} 
-        heading={`Solopreneurs Winning With ${product.name}`}
-        subheading="Verified Stripe screenshots and real member feedback from solopreneurs executing this exact system."
+        heading={`Members Winning With ${product.name}`}
+        subheading="Verified results and real member feedback from operators executing this exact system."
       />
 
       {/* 7. PRICING SECTION WITH CLEAR OFFER */}
@@ -376,19 +381,19 @@ export const ProductView: React.FC<ProductViewProps> = ({ product, onSwitchView,
             <ArrowLeft className="w-4 h-4" />
             Back to Home Hub
           </button>
-          <button
-            onClick={() => {
-              onSwitchView('home');
-              setTimeout(() => {
-                const el = document.getElementById('featured-products');
-                if (el) el.scrollIntoView({ behavior: 'smooth' });
-              }, 100);
-            }}
-            className="py-3.5 px-6 rounded-xl font-bold text-sm bg-slate-950 hover:bg-slate-900 text-emerald-400 border border-slate-800 transition-colors cursor-pointer w-full sm:w-auto flex items-center justify-center gap-2"
-          >
-            Compare All Systems
-            <ArrowRight className="w-4 h-4" />
-          </button>
+            <button
+              onClick={() => {
+                onSwitchView('home');
+                setTimeout(() => {
+                  const el = document.getElementById('explore-paths');
+                  if (el) el.scrollIntoView({ behavior: 'smooth' });
+                }, 100);
+              }}
+              className="py-3.5 px-6 rounded-xl font-bold text-sm bg-slate-950 hover:bg-slate-900 text-emerald-400 border border-slate-800 transition-colors cursor-pointer w-full sm:w-auto flex items-center justify-center gap-2"
+            >
+              Compare All Programmes
+              <ArrowRight className="w-4 h-4" />
+            </button>
         </div>
       </section>
 

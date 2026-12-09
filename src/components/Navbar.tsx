@@ -1,132 +1,187 @@
-import React, { useState } from 'react';
-import { Sparkles, Menu, X } from 'lucide-react';
-import { ViewId, Product } from '../types';
+import React, { useState, useEffect, useRef } from 'react';
+import { Sparkles, Menu, X, ChevronDown, ArrowRight } from 'lucide-react';
+import { ViewId } from '../types';
 import { MMCLogo } from './MMCLogo';
 import { PRODUCTS_DATA } from '../data/products';
 
 interface NavbarProps {
-  currentView?: ViewId;
-  onSwitchView?: (view: ViewId) => void;
+  currentView: ViewId;
+  onSwitchView: (view: ViewId) => void;
   onOpenJoinModal: () => void;
-  onOpenCheckout?: (product: Product) => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenJoinModal, onOpenCheckout }) => {
+export const Navbar: React.FC<NavbarProps> = ({ currentView, onSwitchView, onOpenJoinModal }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const mmcProduct = PRODUCTS_DATA['mystery-mastery'];
+  const [isProductsDropdownOpen, setIsProductsDropdownOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
-  const scrollToSection = (sectionId: string) => {
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsProductsDropdownOpen(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsProductsDropdownOpen(false);
+        setIsMobileMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, []);
+
+  const productLinks: { id: ViewId; name: string; price: string; badge: string }[] = [
+    { id: 'mystery-mastery', name: 'Marketing & Copywriting (MMC)', price: `₦${PRODUCTS_DATA['mystery-mastery'].price.toLocaleString()} NGN`, badge: 'Elite Community' },
+    { id: 'mysterious-psychology', name: 'Mysterious Psychology', price: `₦${PRODUCTS_DATA['mysterious-psychology'].price.toLocaleString()} NGN`, badge: '18+ Community' },
+    { id: 'profit-playbook', name: 'HTG Client Acquisition', price: `₦${PRODUCTS_DATA['profit-playbook'].price.toLocaleString()} NGN`, badge: 'Acquisition Blueprint' },
+    { id: 'affiliate-structure', name: '500k Affiliate Structure', price: `₦${PRODUCTS_DATA['affiliate-structure'].price.toLocaleString()} NGN`, badge: 'Learning & Earning' },
+  ];
+
+  const handleNavClick = (view: ViewId) => {
+    onSwitchView(view);
     setIsMobileMenuOpen(false);
-    const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    setIsProductsDropdownOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleEnrollClick = () => {
+  const handleScrollToSection = (sectionId: string) => {
     setIsMobileMenuOpen(false);
-    const paymentEl = document.getElementById('payment');
-    if (paymentEl) {
-      paymentEl.scrollIntoView({ behavior: 'smooth' });
-    } else if (onOpenCheckout && mmcProduct) {
-      onOpenCheckout(mmcProduct);
+    setIsProductsDropdownOpen(false);
+    if (currentView !== 'home') {
+      onSwitchView('home');
+      setTimeout(() => {
+        const el = document.getElementById(sectionId);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 120);
     } else {
-      onOpenJoinModal();
+      const el = document.getElementById(sectionId);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
   return (
     <header className="fixed top-0 left-0 right-0 z-40 bg-obsidian/95 backdrop-blur-lg border-b border-slate-800/80 transition-all duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20 gap-3">
+        <div className="flex items-center justify-between h-20">
           
           {/* Logo */}
           <button 
-            onClick={() => scrollToSection('overview')}
-            className="flex items-center gap-2.5 text-left group cursor-pointer focus:outline-none min-w-0 shrink-0"
+            onClick={() => handleNavClick('home')}
+            className="flex items-center gap-2.5 text-left group cursor-pointer focus:outline-none"
           >
-            <MMCLogo variant="horizontal" iconSize="w-9 h-9 sm:w-10 sm:h-10" />
+            <MMCLogo variant="horizontal" />
           </button>
 
           {/* Desktop Nav Links */}
-          <nav className="hidden lg:flex items-center gap-1 xl:gap-2 text-xs xl:text-sm font-medium">
+          <nav className="hidden md:flex items-center gap-1 lg:gap-2">
             <button
-              onClick={() => scrollToSection('problem')}
-              className="px-2.5 xl:px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-900/60 transition-colors cursor-pointer whitespace-nowrap"
+              onClick={() => handleNavClick('home')}
+              className={`px-4 py-2 rounded-xl text-sm font-medium transition-colors cursor-pointer ${
+                currentView === 'home' 
+                  ? 'text-embergold bg-slate-900/80 border border-slate-800' 
+                  : 'text-slate-300 hover:text-white hover:bg-slate-900/50'
+              }`}
             >
-              The Crisis
+              Home
+            </button>
+
+            {/* Products Dropdown */}
+            <div className="relative" ref={dropdownRef}>
+              <button
+                onClick={() => setIsProductsDropdownOpen(!isProductsDropdownOpen)}
+                onMouseEnter={() => setIsProductsDropdownOpen(true)}
+                className={`px-4 py-2 rounded-xl text-sm font-medium flex items-center gap-1.5 transition-colors cursor-pointer ${
+                  currentView !== 'home'
+                    ? 'text-embergold bg-slate-900/80 border border-slate-800'
+                    : 'text-slate-300 hover:text-white hover:bg-slate-900/50'
+                }`}
+              >
+                Products
+                <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isProductsDropdownOpen ? 'rotate-180' : ''}`} />
+              </button>
+
+              {/* Dropdown Menu */}
+              {isProductsDropdownOpen && (
+                <div 
+                  onMouseLeave={() => setIsProductsDropdownOpen(false)}
+                  className="absolute top-full left-0 w-80 mt-2 p-2 bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl shadow-slate-950 animate-in fade-in zoom-in-95 duration-150 z-50"
+                >
+                  <div className="px-3 py-2 text-[11px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-800/80 mb-1">
+                    Flagship Systems
+                  </div>
+                  {productLinks.map((prod) => (
+                    <button
+                      key={prod.id}
+                      onClick={() => handleNavClick(prod.id)}
+                      className={`w-full text-left px-3 py-2.5 rounded-xl transition-all flex items-center justify-between group cursor-pointer ${
+                        currentView === prod.id
+                          ? 'bg-embergold/10 text-embergold border border-embergold/20'
+                          : 'hover:bg-slate-800/80 text-slate-200'
+                      }`}
+                    >
+                      <div>
+                        <span className="text-sm font-semibold block group-hover:text-embergold transition-colors">
+                          {prod.name}
+                        </span>
+                        <span className="text-[11px] text-slate-400 block mt-0.5">
+                          {prod.badge}
+                        </span>
+                      </div>
+                      <span className="text-xs font-mono font-bold text-embergold bg-slate-950 px-2 py-1 rounded-md border border-slate-800">
+                        {prod.price}
+                      </span>
+                    </button>
+                  ))}
+                  <div className="mt-1 pt-2 border-t border-slate-800/80">
+                    <button
+                      onClick={() => handleScrollToSection('explore-paths')}
+                      className="w-full py-2 px-3 text-xs font-semibold text-center text-slate-300 hover:text-embergold transition-colors flex items-center justify-center gap-1 cursor-pointer"
+                    >
+                      Compare All Products
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <button
+              onClick={() => handleScrollToSection('what-makes-different')}
+              className="px-4 py-2 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-900/50 transition-colors cursor-pointer"
+            >
+              Community
             </button>
 
             <button
-              onClick={() => scrollToSection('difference')}
-              className="px-2.5 xl:px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-900/60 transition-colors cursor-pointer whitespace-nowrap"
+              onClick={() => handleScrollToSection('what-is-mmc')}
+              className="px-4 py-2 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-900/50 transition-colors cursor-pointer"
             >
-              Why MMC
-            </button>
-
-            <button
-              onClick={() => scrollToSection('curriculum')}
-              className="px-2.5 xl:px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-900/60 transition-colors cursor-pointer whitespace-nowrap"
-            >
-              Curriculum
-            </button>
-
-            <button
-              onClick={() => scrollToSection('vault')}
-              className="px-2.5 xl:px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-900/60 transition-colors cursor-pointer whitespace-nowrap"
-            >
-              System Vault
-            </button>
-
-            <button
-              onClick={() => scrollToSection('founder')}
-              className="px-2.5 xl:px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-900/60 transition-colors cursor-pointer whitespace-nowrap"
-            >
-              Mentorship
-            </button>
-
-            <button
-              onClick={() => scrollToSection('pricing-section')}
-              className="px-2.5 xl:px-3 py-2 rounded-xl text-embergold font-bold hover:bg-amber-500/10 transition-colors cursor-pointer whitespace-nowrap"
-            >
-              Pricing
-            </button>
-
-            <button
-              onClick={() => scrollToSection('faq')}
-              className="px-2.5 xl:px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-900/60 transition-colors cursor-pointer whitespace-nowrap"
-            >
-              FAQ
+              About
             </button>
           </nav>
 
           {/* Prominent CTA */}
-          <div className="hidden lg:flex items-center gap-3 shrink-0">
+          <div className="hidden md:flex items-center gap-3">
             <button
-              onClick={handleEnrollClick}
-              className="relative group px-4 xl:px-5 py-2.5 rounded-xl font-bold text-xs xl:text-sm bg-embergold hover:bg-embergold/90 text-obsidian shadow-lg shadow-embergold/10 hover:shadow-embergold/20 active:scale-[0.99] transition-all duration-150 flex items-center gap-2 cursor-pointer font-display whitespace-nowrap"
+              onClick={onOpenJoinModal}
+              className="relative group px-5 py-2.5 rounded-xl font-semibold text-sm bg-embergold hover:bg-embergold/90 text-obsidian shadow-lg shadow-embergold/10 hover:shadow-embergold/20 active:scale-[0.99] transition-all duration-150 flex items-center gap-2 cursor-pointer"
             >
-              <Sparkles className="w-4 h-4 fill-obsidian animate-pulse shrink-0" />
-              Enroll Now • ₦70,000 NGN
+              <Sparkles className="w-4 h-4 fill-obsidian animate-pulse" />
+              Join the Community
             </button>
           </div>
 
-          {/* Tablet / Mobile Hamburger Button */}
-          <div className="flex lg:hidden items-center gap-2 shrink-0">
-            <button
-              onClick={handleEnrollClick}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-bold text-xs bg-embergold hover:bg-embergold/90 text-obsidian shadow-md transition-all cursor-pointer font-display whitespace-nowrap"
-            >
-              <Sparkles className="w-3.5 h-3.5 fill-obsidian shrink-0" />
-              Enroll Now
-            </button>
+          {/* Mobile Hamburger Button */}
+          <div className="flex md:hidden items-center">
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="p-2.5 min-h-[44px] min-w-[44px] flex items-center justify-center text-slate-300 hover:text-white hover:bg-slate-900 rounded-xl transition-colors cursor-pointer"
+              className="p-2.5 text-slate-300 hover:text-white hover:bg-slate-900 rounded-xl transition-colors"
               aria-label="Toggle mobile menu"
-              aria-expanded={isMobileMenuOpen}
             >
               {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -134,71 +189,61 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenJoinModal, onOpenCheckout 
         </div>
       </div>
 
-      {/* Mobile & Tablet Menu */}
+      {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <div className="lg:hidden bg-slate-900/95 border-b border-slate-800 px-4 pt-3 pb-6 space-y-1.5 max-h-[calc(100vh-5rem)] overflow-y-auto animate-in slide-in-from-top duration-200">
+        <div className="md:hidden bg-slate-900/95 border-b border-slate-800 px-4 pt-3 pb-6 space-y-2 max-h-[calc(100vh-5rem)] overflow-y-auto animate-in slide-in-from-top duration-200">
           <button
-            onClick={() => scrollToSection('overview')}
-            className="w-full text-left px-4 py-3 min-h-[44px] rounded-xl text-slate-200 font-medium hover:bg-slate-800 text-sm cursor-pointer"
+            onClick={() => handleNavClick('home')}
+            className={`w-full text-left px-4 py-3 min-h-[44px] rounded-xl font-medium text-base transition-colors ${
+              currentView === 'home' ? 'bg-embergold/15 text-embergold font-semibold' : 'text-slate-200'
+            }`}
           >
-            Top
-          </button>
-          <button
-            onClick={() => scrollToSection('problem')}
-            className="w-full text-left px-4 py-3 min-h-[44px] rounded-xl text-slate-200 font-medium hover:bg-slate-800 text-sm cursor-pointer"
-          >
-            The Market Crisis
-          </button>
-          <button
-            onClick={() => scrollToSection('difference')}
-            className="w-full text-left px-4 py-3 min-h-[44px] rounded-xl text-slate-200 font-medium hover:bg-slate-800 text-sm cursor-pointer"
-          >
-            The MMC Difference
-          </button>
-          <button
-            onClick={() => scrollToSection('curriculum')}
-            className="w-full text-left px-4 py-3 min-h-[44px] rounded-xl text-slate-200 font-medium hover:bg-slate-800 text-sm cursor-pointer"
-          >
-            Curriculum &amp; Mysteries
-          </button>
-          <button
-            onClick={() => scrollToSection('vault')}
-            className="w-full text-left px-4 py-3 min-h-[44px] rounded-xl text-slate-200 font-medium hover:bg-slate-800 text-sm cursor-pointer"
-          >
-            ₦500k System Vault
-          </button>
-          <button
-            onClick={() => scrollToSection('founder')}
-            className="w-full text-left px-4 py-3 min-h-[44px] rounded-xl text-slate-200 font-medium hover:bg-slate-800 text-sm cursor-pointer"
-          >
-            Meet the Brains Behind It
-          </button>
-          <button
-            onClick={() => scrollToSection('pricing-section')}
-            className="w-full text-left px-4 py-3 min-h-[44px] rounded-xl text-embergold font-bold hover:bg-slate-800 text-sm cursor-pointer"
-          >
-            Enrollment Pricing
-          </button>
-          <button
-            onClick={() => scrollToSection('payment')}
-            className="w-full text-left px-4 py-3 min-h-[44px] rounded-xl text-emerald-400 font-bold hover:bg-slate-800 text-sm cursor-pointer"
-          >
-            Payment Details
-          </button>
-          <button
-            onClick={() => scrollToSection('faq')}
-            className="w-full text-left px-4 py-3 min-h-[44px] rounded-xl text-slate-200 font-medium hover:bg-slate-800 text-sm cursor-pointer"
-          >
-            Frequently Asked Questions
+            Home Hub
           </button>
 
-          <div className="pt-3">
+          <div className="pt-2 pb-1 px-4 text-xs font-bold uppercase tracking-wider text-slate-400">
+            Products
+          </div>
+          <div className="pl-2 space-y-1">
+            {productLinks.map((prod) => (
+              <button
+                key={prod.id}
+                onClick={() => handleNavClick(prod.id)}
+                className={`w-full text-left px-4 py-2.5 min-h-[44px] rounded-xl text-sm flex items-center justify-between gap-2 ${
+                  currentView === prod.id ? 'bg-embergold/10 text-embergold font-semibold' : 'text-slate-300'
+                }`}
+              >
+                <span className="truncate">{prod.name}</span>
+                <span className="font-mono text-embergold text-xs shrink-0">{prod.price}</span>
+              </button>
+            ))}
+          </div>
+
+          <div className="pt-2 border-t border-slate-800/80 space-y-1">
             <button
-              onClick={handleEnrollClick}
-              className="w-full py-3.5 px-4 min-h-[48px] font-extrabold text-center bg-embergold hover:bg-embergold/90 text-obsidian rounded-xl shadow-lg flex items-center justify-center gap-2 text-sm font-display cursor-pointer"
+              onClick={() => handleScrollToSection('what-makes-different')}
+              className="w-full text-left px-4 py-3 min-h-[44px] rounded-xl font-medium text-slate-200 hover:bg-slate-800"
             >
-              <Sparkles className="w-4 h-4 fill-obsidian shrink-0" />
-              Enroll Now • ₦70,000 NGN
+              Community Perks
+            </button>
+            <button
+              onClick={() => handleScrollToSection('what-is-mmc')}
+              className="w-full text-left px-4 py-3 min-h-[44px] rounded-xl font-medium text-slate-200 hover:bg-slate-800"
+            >
+              About MMC
+            </button>
+          </div>
+
+          <div className="pt-4">
+            <button
+              onClick={() => {
+                setIsMobileMenuOpen(false);
+                onOpenJoinModal();
+              }}
+              className="w-full py-3.5 px-4 min-h-[48px] font-bold text-center bg-embergold text-obsidian rounded-xl shadow-lg flex items-center justify-center gap-2"
+            >
+              <Sparkles className="w-4 h-4 fill-obsidian" />
+              Join the Community
             </button>
           </div>
         </div>

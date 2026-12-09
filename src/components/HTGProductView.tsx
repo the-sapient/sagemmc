@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { Product, ViewId } from '../types';
 import { motion } from 'motion/react';
+import { OPayPaymentSection } from './OPayPaymentSection';
 
 interface HTGProductViewProps {
   product: Product;
@@ -41,7 +42,7 @@ export const HTGProductView: React.FC<HTGProductViewProps> = ({ product, onSwitc
             </span>
             <button
               onClick={() => onOpenCheckout(product)}
-              className="py-2.5 px-5 rounded-xl font-black text-xs bg-embergold hover:bg-embergold/90 text-obsidian shadow-md transition-all cursor-pointer active:scale-95"
+              className="py-2.5 px-4 sm:px-5 min-h-[40px] rounded-xl font-black text-xs bg-embergold hover:bg-embergold/90 text-obsidian shadow-md transition-all cursor-pointer active:scale-95 whitespace-nowrap"
             >
               Get Instant Access Now
             </button>
@@ -156,12 +157,12 @@ export const HTGProductView: React.FC<HTGProductViewProps> = ({ product, onSwitc
               <div className="pt-4 space-y-3">
                 <button
                   onClick={() => onOpenCheckout(product)}
-                  className="w-full py-4 px-8 rounded-2xl font-black text-base sm:text-lg bg-embergold hover:bg-embergold/90 text-obsidian shadow-xl shadow-embergold/20 transition-all cursor-pointer flex items-center justify-center gap-2 active:scale-95"
+                  className="w-full py-4 px-5 sm:px-8 min-h-[48px] rounded-2xl font-black text-sm sm:text-lg bg-embergold hover:bg-embergold/90 text-obsidian shadow-xl shadow-embergold/20 transition-all cursor-pointer flex items-center justify-center gap-2 text-center active:scale-95"
                 >
-                  <Sparkles className="w-5 h-5 fill-obsidian" />
-                  Get HTG Acquisition • {product.currencySymbol || '₦'}{product.price.toLocaleString()} {product.currencySuffix}
+                  <Sparkles className="w-5 h-5 fill-obsidian shrink-0" />
+                  <span>Get HTG Acquisition • {product.currencySymbol || '₦'}{product.price.toLocaleString()} {product.currencySuffix}</span>
                 </button>
-                <div className="flex items-center justify-center gap-4 text-[11px] text-slate-500 font-mono">
+                <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] text-slate-500 font-mono">
                   <span>🔒 Secure OPay Bank Transfer</span>
                   <span>•</span>
                   <span>🤝 Payback Guarantee Backed</span>
@@ -307,7 +308,7 @@ export const HTGProductView: React.FC<HTGProductViewProps> = ({ product, onSwitc
             
             <div className="p-6 space-y-6">
               {/* Header Info */}
-              <div className="flex items-start justify-between gap-4 border-b border-slate-900 pb-4">
+              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-900 pb-4">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-full bg-blue-600 text-white font-bold text-sm flex items-center justify-center">
                     PA
@@ -602,7 +603,7 @@ export const HTGProductView: React.FC<HTGProductViewProps> = ({ product, onSwitc
           </div>
 
           {/* Active Tab Content */}
-          <div className="max-w-4xl mx-auto bg-slate-900/50 rounded-3xl border border-slate-850 p-6 md:p-10">
+          <div className="max-w-4xl mx-auto bg-slate-900/50 rounded-3xl border border-slate-800 p-5 sm:p-6 md:p-10">
             {activeBonusTab === 0 && (
               <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
                 <div className="md:col-span-4 flex justify-center">
@@ -797,50 +798,50 @@ export const HTGProductView: React.FC<HTGProductViewProps> = ({ product, onSwitc
             </h2>
             
             {/* Price Stack list */}
-            <div className="max-w-md mx-auto space-y-3.5 text-left border-y border-slate-800 py-6 my-6 text-sm">
-              <div className="flex items-center justify-between text-slate-300">
+            <div className="max-w-md mx-auto space-y-3.5 text-left border-y border-slate-800 py-6 my-6 text-xs sm:text-sm">
+              <div className="flex items-center justify-between gap-3 text-slate-300">
                 <span>✅ 3-Month Weekly Fridays Class</span>
-                <span className="font-mono text-slate-500">₦150,000 Value</span>
+                <span className="font-mono text-slate-400 shrink-0">₦150,000 Value</span>
               </div>
-              <div className="flex items-center justify-between text-slate-300">
+              <div className="flex items-center justify-between gap-3 text-slate-300">
                 <span>🎁 Expert Visibility Blueprint</span>
-                <span className="font-mono text-slate-500">₦35,000 Free</span>
+                <span className="font-mono text-slate-400 shrink-0">₦35,000 Free</span>
               </div>
-              <div className="flex items-center justify-between text-slate-300">
+              <div className="flex items-center justify-between gap-3 text-slate-300">
                 <span>🎁 30 Seconds Dating Strategy</span>
-                <span className="font-mono text-slate-500">₦15,000 Free</span>
+                <span className="font-mono text-slate-400 shrink-0">₦15,000 Free</span>
               </div>
-              <div className="flex items-center justify-between text-slate-300">
+              <div className="flex items-center justify-between gap-3 text-slate-300">
                 <span>🎁 Gossip Marketing Playbook</span>
-                <span className="font-mono text-slate-500">₦35,000 Free</span>
+                <span className="font-mono text-slate-400 shrink-0">₦35,000 Free</span>
               </div>
-              <div className="flex items-center justify-between text-slate-300">
+              <div className="flex items-center justify-between gap-3 text-slate-300">
                 <span>🎁 The Black American Blueprint</span>
-                <span className="font-mono text-slate-500">₦10,000 Free</span>
+                <span className="font-mono text-slate-400 shrink-0">₦10,000 Free</span>
               </div>
-              <div className="flex items-center justify-between text-slate-300 font-bold text-white">
+              <div className="flex items-center justify-between gap-3 font-bold text-white">
                 <span>🎁 Broke Copywriter Roadmap</span>
-                <span className="font-mono text-embergold">₦25,000 Free</span>
+                <span className="font-mono text-embergold shrink-0">₦25,000 Free</span>
               </div>
-              <div className="flex items-center justify-between text-slate-300 font-bold text-white">
+              <div className="flex items-center justify-between gap-3 font-bold text-white">
                 <span>🎁 Personalized 50-Day Roadmap</span>
-                <span className="font-mono text-embergold">₦75,000 Free</span>
+                <span className="font-mono text-embergold shrink-0">₦75,000 Free</span>
               </div>
-              <div className="border-t border-slate-800 pt-3 flex items-center justify-between font-black text-white text-base">
+              <div className="border-t border-slate-800 pt-3 flex items-center justify-between gap-3 font-black text-white text-sm sm:text-base">
                 <span>Total Value Stacked:</span>
-                <span className="font-mono text-red-400 line-through">₦320,000+</span>
+                <span className="font-mono text-red-400 line-through shrink-0">₦320,000+</span>
               </div>
             </div>
 
             <div className="space-y-3">
               <p className="text-slate-400 text-sm sm:text-base">
-                But today, you’re not paying ₦150k. Not ₦130k. Not even ₦50k, or 35k.
+                But today, you’re not paying ₦150k. Not ₦130k. Not even ₦50k.
               </p>
               <div className="text-4xl sm:text-6xl font-black text-white">
-                ₦15,000 <span className="text-sm font-mono text-embergold font-bold">NGN ONLY</span>
+                {product.currencySymbol || '₦'}{product.price.toLocaleString()} <span className="text-sm font-mono text-embergold font-bold">{product.currencySuffix || 'NGN'} ONLY</span>
               </div>
               <p className="text-xs text-slate-500 italic max-w-sm mx-auto">
-                Almost less than the cost of shawarma + Coke in a mid-range restaurant.
+                A fraction of the real-world value for a 3-month guided client acquisition system.
               </p>
             </div>
 
@@ -848,13 +849,13 @@ export const HTGProductView: React.FC<HTGProductViewProps> = ({ product, onSwitc
             <div className="pt-4 max-w-md mx-auto space-y-4">
               <button
                 onClick={() => onOpenCheckout(product)}
-                className="w-full py-4 px-8 rounded-2xl font-black text-base sm:text-lg bg-embergold hover:bg-embergold/90 text-obsidian shadow-xl shadow-embergold/25 transition-all cursor-pointer flex items-center justify-center gap-2 active:scale-95"
+                className="w-full py-4 px-6 sm:px-8 min-h-[48px] rounded-2xl font-black text-base sm:text-lg bg-embergold hover:bg-embergold/90 text-obsidian shadow-xl shadow-embergold/25 transition-all cursor-pointer flex items-center justify-center gap-2 active:scale-95"
               >
                 Give Me This Strategy!
               </button>
               
               <div className="bg-emerald-500/10 border border-emerald-500/20 p-4 rounded-xl text-xs text-emerald-400 leading-relaxed text-center">
-                🛡️ <strong>PAYBACK GUARANTEE:</strong> If you practice this 3-month approach once-a-week and submit weekly reports but see absolutely no results, we will fully refund your ₦15,000. No mind games.
+                🛡️ <strong>PAYBACK GUARANTEE:</strong> If you practice this 3-month approach once-a-week and submit weekly reports but see absolutely no results, we will fully refund your {product.currencySymbol || '₦'}{product.price.toLocaleString()}. No mind games.
               </div>
             </div>
 
@@ -862,57 +863,13 @@ export const HTGProductView: React.FC<HTGProductViewProps> = ({ product, onSwitc
         </div>
       </section>
 
-      {/* 10. PAYMENT METHOD */}
-      <section id="payment" className="py-20 bg-slate-950 border-t border-slate-900 scroll-mt-36">
-        <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-xl mx-auto mb-10">
-            <h3 className="text-2xl font-extrabold text-white">
-              Payment Method
-            </h3>
-            <p className="text-xs text-slate-400 mt-2 font-mono">
-              Make a direct transfer to our verified OPay account below
-            </p>
-          </div>
-
-          <div className="bg-slate-900/40 p-6 rounded-2xl border border-slate-800 space-y-4">
-            <div className="flex items-center justify-between">
-              <span className="font-bold text-sm text-white">🇳🇬 Nigeria Bank Transfer</span>
-              <span className="font-mono text-xs text-embergold font-bold">₦70,000 NGN</span>
-            </div>
-            <p className="text-xs text-slate-400">Make a direct transfer to our verified OPay account:</p>
-            
-            <div className="bg-slate-950 p-4 rounded-xl space-y-2.5 font-mono text-xs border border-slate-850">
-              <div className="flex justify-between">
-                <span className="text-slate-500">Bank:</span>
-                <span className="text-white font-bold">OPay</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-slate-500">Account Number:</span>
-                <span className="text-embergold font-bold select-all">9042447293</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-slate-500">Account Name:</span>
-                <span className="text-white font-bold text-right">Chidiebube Nicholas Divine</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="text-center mt-10 space-y-4">
-            <p className="text-xs text-slate-400">
-              Once transfer is done, send your evidence using the WhatsApp button below.
-            </p>
-            <a 
-              href="https://wa.link/ezxff5"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-lg transition-all"
-            >
-              <MessageSquare className="w-4 h-4 fill-white" />
-              Send Evidence of Payment via WhatsApp
-            </a>
-          </div>
-        </div>
-      </section>
+      {/* 10. OPAY BANK TRANSFER & WHATSAPP CONFIRMATION */}
+      <OPayPaymentSection
+        programmeName={product.name}
+        amount={product.price}
+        currencySymbol={product.currencySymbol}
+        currencySuffix={product.currencySuffix}
+      />
 
       {/* 11. FAQS SECTION */}
       <section className="py-20 bg-slate-900/40 border-t border-slate-900">

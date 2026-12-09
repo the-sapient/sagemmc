@@ -1,7 +1,9 @@
 import { Product, CommunityStat, Testimonial } from '../types';
+import { PROGRAMME_PRICES } from '../config/site';
 
 import mmcExactFlyer from '../assets/images/mmc_exact_flyer_1782831979883.jpg';
 import mysteriousPsychologyFlyer from '../assets/images/mysterious_psychology_flyer_1782835277345.jpg';
+import mmcAffiliatesFlyer from '../assets/images/mmc_affiliates_flyer_1782833753781.jpg';
 
 export const COMMUNITY_STATS: CommunityStat[] = [
   {
@@ -37,6 +39,15 @@ export const GLOBAL_TESTIMONIALS: Testimonial[] = [
     productUsed: "Mystery Mastery Community (MMC) & Profit Playbook"
   },
   {
+    id: "t2",
+    name: "Gideon",
+    role: "MMC Member & Active Reseller",
+    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
+    quote: "I bought the 500k Affiliate Structure opportunity 8 months ago. Practicing extreme specificity and running target-oriented marketing campaigns helped me earn highly consistent profits inside the MMC ecosystem.",
+    resultMetric: "₦200k - ₦500k/mo Profits",
+    productUsed: "500k Affiliate Structure"
+  },
+  {
     id: "t3",
     name: "MmeSoma",
     role: "Mysterious Psychology Student",
@@ -56,7 +67,7 @@ export const PRODUCTS_DATA: Record<string, Product> = {
     heroHeadline: 'The Real Reason Most Copywriters & Marketers Are Still Struggling',
     heroSubheadline: 'In Nigeria alone, over 700 new copywriters are trained every month—more than 8,400 every year, entering the same market with the exact same 30-day certificate. Real mastery is not a 30-day skill. Unlock the subconscious psychological secrets and direct daily mentorship needed to stand apart and land high-paying clients.',
     shortDescription: 'A living, ongoing community built on daily practice, direct access to expert mentor Sagacious Tehilla, and the subconscious marketing psychology concepts that set top operators apart.',
-    price: 70000,
+    price: PROGRAMME_PRICES.marketingCopywriting,
     originalPrice: 150000,
     currencySymbol: '₦',
     currencySuffix: 'NGN',
@@ -199,8 +210,7 @@ export const PRODUCTS_DATA: Record<string, Product> = {
         answer: "MMC is equally valuable for intermediate copywriters/marketers. The psychology training, direct response frameworks, and branding content go beyond what most Nigerian copywriting programs teach at any level."
       }
     ],
-    ctaButtonText: "Enroll in Mystery Mastery Community - 70,000 NGN",
-    link: "https://wa.link/ezxff5"
+    ctaButtonText: "Enroll in Mystery Mastery Community - ₦70,000 NGN"
   },
 
   'mysterious-psychology': {
@@ -211,7 +221,7 @@ export const PRODUCTS_DATA: Record<string, Product> = {
     heroHeadline: 'The Secret Psychology of Human Behaviour, Influence & Decision Making',
     heroSubheadline: 'Join Africa\'s elite psychology-oriented learning community to master persuasion, build genuine relationships, and read people with absolute clarity.',
     shortDescription: 'Access the foundational Hack Her Soul Hijack His Brain core book, 7 unpublished psychology books, Telegram mentorship hub, and video/audio demonstrations.',
-    price: 27000,
+    price: PROGRAMME_PRICES.psycheHub,
     originalPrice: 107700,
     currencySymbol: '₦',
     currencySuffix: 'NGN',
@@ -350,8 +360,7 @@ export const PRODUCTS_DATA: Record<string, Product> = {
         answer: "Yes. The Mysterious Psychology Community is open to adults who are 18 years and above. This is not a marketing device. It is a genuine requirement.\n\nThe material inside covers psychological influence at a practical depth. It requires emotional maturity and responsible intent to apply correctly. We have had situations where younger students attempted to access the material. When identified, their access was revoked without refund."
       }
     ],
-    ctaButtonText: "Tap Here to Join Mysterious Psychology Now - ₦27,000",
-    link: "https://wa.link/ezxff5"
+    ctaButtonText: "Tap Here to Join Mysterious Psychology Now - ₦47,000"
   },
 
   'profit-playbook': {
@@ -362,7 +371,7 @@ export const PRODUCTS_DATA: Record<string, Product> = {
     heroHeadline: 'Would You Like To Know Why You Still Struggle To Get Clients?',
     heroSubheadline: 'Even after trying different strategies and buying lots of client acquisition courses from gurus that promised you $1000 every month? Discover the simple, honest, and powerful HTG Approach.',
     shortDescription: 'A guided, simple, honest, personalized, and powerful strategy to build a brand that attracts clients, rather than chasing them. Attract high-ticket retainers straight to your inbox.',
-    price: 15000,
+    price: PROGRAMME_PRICES.htg,
     originalPrice: 150000,
     currencySymbol: '₦',
     currencySuffix: 'NGN',
@@ -539,8 +548,140 @@ export const PRODUCTS_DATA: Record<string, Product> = {
         answer: "No. Beginners often get trapped because prospects ask for real results they don't have yet. The HTG Approach teaches you how to construct instant credibility, make the client pitch you, and land clients even if you are unknown and untested."
       }
     ],
-    ctaButtonText: "Unlock HTG Client Acquisition - ₦15,000",
-    link: "https://wa.link/ezxff5"
+    ctaButtonText: "Unlock HTG Client Acquisition - ₦35,000"
+  },
+
+  'affiliate-structure': {
+    id: 'affiliate-structure',
+    slug: 'affiliate-structure',
+    name: '500k Affiliate Structure',
+    tagline: 'The learning-and-earning opportunity designed to help MMC members master marketing while making money.',
+    heroHeadline: 'The DARK SIDE of Affiliate Marketing and How MMC Members Can Take Profitable Advantage of it.',
+    heroSubheadline: 'Discover the secret learning-earning method to pocket 100% of reselling profits from elite, high-converting products while leveraging full-scale marketing support.',
+    shortDescription: 'Access the highly lucrative 500k affiliate structure. Get full resell rights, tested promotional assets, and direct guidance to pocket 100% of profit with a low ₦3,700 investment.',
+    price: PROGRAMME_PRICES.affiliateStructure,
+    originalPrice: 15000,
+    currencySymbol: '₦',
+    currencySuffix: 'NGN',
+    rating: 4.95,
+    reviewCount: 312,
+    badge: 'Exclusive Learning-Earning Method',
+    heroImage: mmcAffiliatesFlyer,
+    socialProofSnippet: 'Over 10+ MMC members have already used this exact structure to scale their income.',
+    keyBenefits: [
+      {
+        title: "100% Direct Profits",
+        description: "Set your own price, resell top-tier MMC offers, and keep 100% of any additional amount above the original price.",
+        iconName: "DollarSign"
+      },
+      {
+        title: "Top Performing Offers",
+        description: "Get instant rights to resell high-demand products like Brain Seduction, Black Marketing Formula, Hack Her Soul, and Hijack His Brain.",
+        iconName: "Zap"
+      },
+      {
+        title: "The Learning-Earning Method",
+        description: "Learn marketing psychology, consumer behaviors, and sales copywriting while actively making money.",
+        iconName: "Crown"
+      },
+      {
+        title: "Ready-To-Go Sales Assets",
+        description: "Get access to marketing scripts, broadcast templates, sales copy, and creative assets that are already verified to sell.",
+        iconName: "Briefcase"
+      },
+      {
+        title: "Ongoing Monthly Support",
+        description: "Access monthly training and support sessions to optimize your traffic, conversion rate, and branding.",
+        iconName: "Users"
+      }
+    ],
+    problemAgitate: {
+      headline: "Most Affiliate Marketers Are Bleeding Time and Money with Zero Results",
+      subheadline: "The sad reality is that most aspiring affiliates get stuck in low-commission loops or fail to drive any conversions:",
+      painPoints: [
+        "You are forced to settle for tiny 50% commissions while the product owner pockets the rest.",
+        "You are left to figure out marketing psychology, copywriting, and traffic generation completely from scratch.",
+        "You try to create your own product but end up flushing months of time and hundreds of thousands of Naira down the drain.",
+        "Most courses give you theoretical notes and then dump you into dead, dormant support groups.",
+        "You carry all the risk of product failure and marketing costs without a proven conversion structure."
+      ]
+    },
+    solutionSection: {
+      headline: "The 500k Affiliate Structure: A Risk-Free Masterclass in Earning While Learning",
+      subheadline: "Skip the trial-and-error of building a product. Learn premium copywriting and psychology by promoting things that already sell.",
+      transformationPoints: [
+        "Set your own prices and pocket 100% of the profits, only paying a small 30% original-price maintenance fee to MMC.",
+        "Receive tested promotional scripts, visual templates, and direct guidance so you are never starting from scratch.",
+        "Apply advanced persuasion techniques directly to actual buyers in real-time, gaining real confidence.",
+        "Leverage the established authority and social proof of highly successful MMC products to drive effortless sales."
+      ]
+    },
+    featuresIncluded: [
+      {
+        title: "Module 1: The 500k Affiliate Structure Access",
+        subtitle: "Full resell rights to 10-20 top-tier digital offers.",
+        bullets: [
+          "Access books like Brain Seduction, Black Marketing Formula, Hack Her Soul, and Hijack His Brain.",
+          "Audio programs and practical guides on conversational psychology.",
+          "Legal rights to bundle, repackage, and market these products creatively."
+        ]
+      },
+      {
+        title: "Module 2: Plug-and-Play Sales Kit",
+        subtitle: "Tested assets designed to convert on first contact.",
+        bullets: [
+          "Proven copywriting angles and sales messaging structures.",
+          "High-converting broadcast templates and email swipes.",
+          "Aesthetic creative assets and social proof snippets."
+        ]
+      },
+      {
+        title: "Module 3: Interactive Support Systems",
+        subtitle: "Monthly direct training to keep your profits climbing.",
+        bullets: [
+          "Real-time reviews and live feedback on your marketing strategies.",
+          "Access to ask questions and solve traffic bottlenecks in real-time.",
+          "Private MMC support group chats specifically for the 500k affiliate structure."
+        ]
+      }
+    ],
+    testimonials: [
+      {
+        id: "aff1",
+        name: "Gideon",
+        role: "MMC Member",
+        avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80",
+        quote: "I bought this opportunity 8 months ago and have been using this to make some great bucks for the past 6 months. I started running ads for the first time and the results are amazing since practicing extreme specificity!",
+        resultMetric: "₦200k - ₦500k / mo"
+      }
+    ],
+    faqs: [
+      {
+        question: "1. How Exactly Do I Make The Claimed ₦200k - ₦500k Per Month?",
+        answer: "Good question. The income potential doesn't come from simply getting access to the products. It comes from the support structure behind it. As an MMC member, you are not left to figure things out on your own. You get access to monthly support sessions designed to help you make more sales, improve your marketing skills, and become better at attracting customers. You also receive: Real-time reviews and feedback, Marketing scripts, Broadcast templates, Sales materials, Creative assets, Proven marketing angles, and access to ask questions and get guidance. In other words, you are not marketing these products from scratch. You are leveraging products that are already selling, using marketing materials that have already been tested. That is why many members find it easier to get results compared to creating and promoting a product from scratch."
+      },
+      {
+        question: "2. If I Keep 100% Of The Profit, Why Do I Still Give MMC 30%?",
+        answer: "Let me clarify this. You have the freedom to sell these products at any price you choose. You can sell them at the recommended price, above the recommended price, or even bundle them with your own offers. Any additional amount you make above the initial price belongs completely to you. The small percentage paid to MMC is attached only to the original product price. Why? Because we want to maintain the value of the products and ensure that members treat the opportunity seriously. Without a structure in place, people may begin giving products away recklessly or creating unhealthy competition that destroys the value for everyone. This system protects the ecosystem while still allowing MMC members to earn from their efforts."
+      },
+      {
+        question: "3. What Proof Is There That This Works Consistently?",
+        answer: "The truth is that MMC members are already part of our ecosystem. They have seen the quality of the products, the support structure, and the value we provide. However, beyond that, over 10 MMC members have already used this opportunity to generate income for themselves. Interestingly, many of them did not stop at reselling MMC products. They took the same marketing principles, strategies, and systems they learned and applied them to selling their own products and services. The goal is not just to help you make money today. The goal is to help you develop skills that can continue paying you long after."
+      },
+      {
+        question: "4. What Marketing Support Will I Receive?",
+        answer: "A lot. A whole lot. You will receive ongoing monthly support inside MMC. This includes: Monthly marketing sessions, Direct access to ask questions, Marketing reviews and guidance, Sales scripts, Broadcast templates, Email structures, Marketing frameworks, Creative materials, and Promotional assets. Everything needed to start marketing is provided. The goal is simple: Reduce the amount of guesswork and increase your chances of making sales."
+      },
+      {
+        question: "5. What Exactly Am I Paying For?",
+        answer: "The investment to join the 500k Affiliate Structure is currently only ₦3,700. Yes, Three thousand seven hundred Naira. Let's put that into perspective. For less than the cost of many online courses, you get: Access to multiple proven products, The legal right to resell them, Marketing support, Sales materials, Monthly training, Access to the MMC ecosystem, and a practical opportunity to learn marketing while earning. Many people spend far more than this trying to create products, run ads, or learn marketing through trial and error. This gives you an opportunity to start with assets that already exist."
+      },
+      {
+        question: "6. If These Products Are Already Selling, Why Let Other People Resell Them?",
+        answer: "Because the goal is bigger than selling products. The purpose of this structure is to help MMC members master marketing, psychology, customer acquisition, and sales while making money in the process. Most people learn. Very few people earn while learning. We want MMC members to do both. That is why we call it the Learning-Earning Method. Instead of waiting months before applying what you learn, you can begin practicing immediately using products that already exist. You gain experience, you gain confidence, and you improve your marketing ability. This is about helping MMC members grow."
+      }
+    ],
+    ctaButtonText: "Tap Here to Join the 500k Structure Now - ₦3,700"
   }
 };
 
@@ -555,10 +696,47 @@ export const GLOBAL_FAQS = [
   },
   {
     question: "Can I upgrade to the All-Access MMC Bundle later?",
-    answer: "Yes! If you purchase an individual system today, you can easily upgrade to unlock all 3 flagship systems plus private MMC mastermind access at a pro-rated discount."
+    answer: "Yes! If you purchase an individual system today (like the 500k Affiliate Structure), you can easily upgrade to unlock all three flagship programmes plus private MMC mastermind access at a pro-rated discount."
   },
   {
     question: "What if I have questions or get stuck implementing?",
     answer: "Every purchase includes direct access to our private community and Telegram mentorship hub. Plus, Sagacious Tehilla provides direct daily feedback on copy drafts, active client projects, and traffic strategies so you are never left to figure things out alone."
   }
 ];
+
+export const COMBINED_OFFER_PRODUCT: Product = {
+  id: 'home',
+  slug: 'all-three-programmes',
+  name: 'All Three Programmes (Complete MMC Bundle)',
+  tagline: 'Mysterious Psychology + Marketing & Copywriting + HTG Client Acquisition',
+  heroHeadline: 'All Three Flagship Programmes Together',
+  heroSubheadline: 'Unlock lifetime access to Psyche Hub, Marketing & Copywriting (MMC), and HTG Client Acquisition in one combined package.',
+  shortDescription: 'Includes lifetime access to Mysterious Psychology (₦47,000), Marketing & Copywriting / MMC (₦70,000), and Honest To God Client Acquisition (₦35,000) — all three programmes for ₦110,000.',
+  price: PROGRAMME_PRICES.allThreeBundle,
+  originalPrice:
+    PROGRAMME_PRICES.psycheHub +
+    PROGRAMME_PRICES.marketingCopywriting +
+    PROGRAMME_PRICES.htg,
+  currencySymbol: '₦',
+  currencySuffix: 'NGN',
+  rating: 4.97,
+  reviewCount: 450,
+  badge: 'All-3 Combined Offer',
+  heroImage: mmcExactFlyer,
+  socialProofSnippet: 'Save ₦42,000 compared to enrolling individually.',
+  keyBenefits: [],
+  problemAgitate: {
+    headline: '',
+    subheadline: '',
+    painPoints: [],
+  },
+  solutionSection: {
+    headline: '',
+    subheadline: '',
+    transformationPoints: [],
+  },
+  featuresIncluded: [],
+  testimonials: [],
+  faqs: [],
+  ctaButtonText: 'Get All Three Programmes - ₦110,000',
+};

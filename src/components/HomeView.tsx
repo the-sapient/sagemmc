@@ -1,9 +1,8 @@
 import React from 'react';
-import { Sparkles, ArrowRight, Shield, Crown, Users, Zap, CheckCircle2, Trophy, ArrowDown, HelpCircle, BookOpen, Target, Brain, Compass, Award } from 'lucide-react';
+import { Sparkles, ArrowRight, Shield, Crown, Users, Zap, Trophy, ArrowDown, Brain, Compass, Award } from 'lucide-react';
 import { FAQSection } from './FAQSection';
 import { ViewId, Product } from '../types';
-
-import mmcExactFlyer from '../assets/images/mmc_exact_flyer_1782831979883.jpg';
+import { PRODUCTS_DATA, COMBINED_OFFER_PRODUCT } from '../data/products';
 
 interface HomeViewProps {
   onSwitchView: (view: ViewId) => void;
@@ -42,7 +41,7 @@ const MMC_FAQS = [
   }
 ];
 
-export const HomeView: React.FC<HomeViewProps> = ({ onSwitchView, onOpenJoinModal }) => {
+export const HomeView: React.FC<HomeViewProps> = ({ onSwitchView, onOpenJoinModal, onOpenCheckout }) => {
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
@@ -53,7 +52,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onSwitchView, onOpenJoinModa
     <div className="pt-20 animate-in fade-in duration-300">
       
       {/* 1. HERO SECTION */}
-      <section className="relative overflow-hidden bg-obsidian pt-24 pb-28 md:pt-36 md:pb-40 border-b border-slate-900/80">
+      <section className="relative overflow-hidden bg-obsidian pt-16 pb-20 sm:pt-24 sm:pb-28 md:pt-32 md:pb-36 border-b border-slate-900/80">
         {/* Ambient Glow Effects */}
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-gradient-to-tr from-embergold/15 to-amber-500/5 blur-[160px] pointer-events-none rounded-full" />
         <div className="absolute bottom-0 left-10 w-96 h-96 bg-embergold/5 blur-[140px] pointer-events-none rounded-full" />
@@ -66,16 +65,16 @@ export const HomeView: React.FC<HomeViewProps> = ({ onSwitchView, onOpenJoinModa
           </span>
 
           {/* Core Master Headline */}
-          <h1 className="text-4xl sm:text-6xl md:text-7xl font-black text-white tracking-tight font-display max-w-5xl mx-auto leading-[1.1] mb-8">
-            Africa's Leading Community for <br />
+          <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white tracking-tight font-display max-w-5xl mx-auto leading-[1.12] mb-6 sm:mb-8">
+            Africa's Leading Community for <br className="hidden sm:inline" />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-embergold via-yellow-100 to-amber-400">
               Mastering Human Influence,
             </span> <br className="hidden sm:inline" />
-            Psychology, Marketing, Persuasion & Business Growth
+            Psychology, Marketing, Persuasion &amp; Business Growth
           </h1>
 
           {/* Subtitle Copy */}
-          <p className="text-lg sm:text-xl md:text-2xl text-slate-300 max-w-3xl mx-auto leading-relaxed mb-12 font-sans font-light">
+          <p className="text-base sm:text-xl md:text-2xl text-slate-300 max-w-3xl mx-auto leading-relaxed mb-10 sm:mb-12 font-sans font-light">
             Most platforms teach information. MMC develops mastery. <br className="hidden md:inline" />
             <span className="text-white font-semibold">The difference is everything.</span>
           </p>
@@ -84,14 +83,14 @@ export const HomeView: React.FC<HomeViewProps> = ({ onSwitchView, onOpenJoinModa
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
             <button
               onClick={() => scrollToSection('what-is-mmc')}
-              className="w-full sm:w-auto py-4 px-10 rounded-2xl font-bold text-base bg-embergold hover:bg-embergold/90 text-obsidian shadow-xl shadow-embergold/20 transition-all active:scale-[0.99] flex items-center justify-center gap-2.5 cursor-pointer font-display"
+              className="w-full sm:w-auto py-4 px-8 sm:px-10 min-h-[52px] rounded-2xl font-bold text-base bg-embergold hover:bg-embergold/90 text-obsidian shadow-xl shadow-embergold/20 transition-all active:scale-[0.99] flex items-center justify-center gap-2.5 cursor-pointer font-display"
             >
               Explore MMC
               <ArrowDown className="w-5 h-5 text-obsidian animate-bounce" />
             </button>
             <button
               onClick={onOpenJoinModal}
-              className="w-full sm:w-auto py-4 px-10 rounded-2xl font-bold text-base bg-slate-900 hover:bg-slate-800 text-white border border-slate-800 hover:border-slate-700 transition-all active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer font-display"
+              className="w-full sm:w-auto py-4 px-8 sm:px-10 min-h-[52px] rounded-2xl font-bold text-base bg-slate-900 hover:bg-slate-800 text-white border border-slate-800 hover:border-slate-700 transition-all active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer font-display"
             >
               Begin Your Journey
               <ArrowRight className="w-4 h-4 text-embergold" />
@@ -99,7 +98,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onSwitchView, onOpenJoinModa
           </div>
 
           {/* Trust Badges */}
-          <div className="mt-20 pt-10 border-t border-slate-900/60 flex flex-wrap items-center justify-center gap-8 md:gap-16 text-xs font-mono uppercase tracking-widest text-slate-500">
+          <div className="mt-14 sm:mt-20 pt-8 sm:pt-10 border-t border-slate-900/60 flex flex-wrap items-center justify-center gap-5 sm:gap-8 md:gap-16 text-xs font-mono uppercase tracking-widest text-slate-400">
             <div className="flex items-center gap-2">
               <Shield className="w-4 h-4 text-embergold" />
               <span>Direct Mentorship Hub</span>
@@ -118,7 +117,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onSwitchView, onOpenJoinModa
       </section>
 
       {/* 2. WHAT IS MMC SECTION */}
-      <section id="what-is-mmc" className="py-24 bg-slate-950/40 border-b border-slate-900/80 relative">
+      <section id="what-is-mmc" className="py-16 sm:py-24 bg-slate-950/40 border-b border-slate-900/80 relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto">
             
@@ -148,7 +147,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onSwitchView, onOpenJoinModa
       </section>
 
       {/* 3. WHY MMC EXISTS SECTION */}
-      <section id="why-exists" className="py-24 bg-obsidian border-b border-slate-900/80">
+      <section id="why-exists" className="py-16 sm:py-24 bg-obsidian border-b border-slate-900/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto">
             
@@ -206,7 +205,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onSwitchView, onOpenJoinModa
       </section>
 
       {/* 4. WHAT MAKES MMC DIFFERENT SECTION */}
-      <section id="what-makes-different" className="py-24 bg-slate-950/40 border-b border-slate-900/80">
+      <section id="what-makes-different" className="py-16 sm:py-24 bg-slate-950/40 border-b border-slate-900/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto mb-16">
             
@@ -285,7 +284,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onSwitchView, onOpenJoinModa
       </section>
 
       {/* 5. THE PHILOSOPHY SECTION */}
-      <section id="philosophy" className="py-24 bg-obsidian border-b border-slate-900/80">
+      <section id="philosophy" className="py-16 sm:py-24 bg-obsidian border-b border-slate-900/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto">
             
@@ -355,10 +354,10 @@ export const HomeView: React.FC<HomeViewProps> = ({ onSwitchView, onOpenJoinModa
       </section>
 
       {/* 6. EXPLORE THE COMMUNITIES / THREE MASTERY PATHS */}
-      <section id="explore-paths" className="py-24 bg-slate-950/40 border-b border-slate-900/80">
+      <section id="explore-paths" className="py-16 sm:py-24 bg-slate-950/40 border-b border-slate-900/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <div className="text-center max-w-3xl mx-auto mb-16">
+          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
             <span className="text-embergold font-mono text-xs uppercase tracking-widest font-black block mb-4">
               Explore the Communities
             </span>
@@ -371,74 +370,185 @@ export const HomeView: React.FC<HomeViewProps> = ({ onSwitchView, onOpenJoinModa
           </div>
 
           {/* Three Paths Cards Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
             
             {/* Path 1: Mysterious Psychology */}
-            <div className="bg-slate-900/80 rounded-3xl border border-slate-800 p-8 flex flex-col justify-between hover:border-embergold/40 transition-all shadow-xl relative overflow-hidden group">
+            <div className="bg-slate-900/80 rounded-3xl border border-slate-800 p-6 sm:p-8 flex flex-col justify-between hover:border-embergold/40 transition-all shadow-xl relative overflow-hidden group">
               <div>
-                <span className="text-[10px] font-mono font-bold uppercase text-embergold tracking-widest block mb-4">PATH ONE</span>
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <span className="text-[10px] font-mono font-bold uppercase text-embergold tracking-widest">PATH ONE</span>
+                  <span className="text-xs font-mono font-black text-embergold bg-embergold/10 border border-embergold/25 px-2.5 py-1 rounded-lg">
+                    ₦{PRODUCTS_DATA['mysterious-psychology'].price.toLocaleString()}
+                  </span>
+                </div>
                 <h3 className="text-2xl font-extrabold text-white font-display mb-2">Mysterious Psychology</h3>
-                <p className="text-xs font-mono text-embergold/80 mb-6 font-semibold">Understand people. Understand yourself.</p>
+                <p className="text-xs font-mono text-embergold/80 mb-5 font-semibold">Understand people. Understand yourself.</p>
                 <p className="text-slate-400 text-sm leading-relaxed mb-6">
                   This community is dedicated to the deepest layer of everything MMC teaches. Human behaviour, influence, persuasion, emotional intelligence, decision-making, and the psychological principles that shape every interaction. Whether you are a professional who wants to communicate more effectively or someone who simply wants to understand why people do what they do, this community will reshape the way you see the world.
                 </p>
               </div>
-              <button
-                onClick={() => onSwitchView('mysterious-psychology')}
-                className="w-full mt-6 py-3 px-5 rounded-xl bg-slate-950 hover:bg-slate-800 text-white font-semibold text-xs border border-slate-800 hover:border-embergold/40 transition-all flex items-center justify-between group-hover:text-embergold cursor-pointer"
-              >
-                <span>Explore Mysterious Psychology</span>
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </button>
+              <div className="space-y-2.5 mt-4">
+                <button
+                  onClick={() => {
+                    onSwitchView('mysterious-psychology');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className="w-full py-3 px-5 min-h-[44px] rounded-xl bg-slate-950 hover:bg-slate-800 text-white font-semibold text-xs border border-slate-800 hover:border-embergold/40 transition-all flex items-center justify-between group-hover:text-embergold cursor-pointer"
+                >
+                  <span>Explore Mysterious Psychology</span>
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1 shrink-0" />
+                </button>
+                <button
+                  onClick={() => onOpenCheckout(PRODUCTS_DATA['mysterious-psychology'])}
+                  className="w-full py-3 px-5 min-h-[44px] rounded-xl bg-embergold/15 hover:bg-embergold text-embergold hover:text-obsidian font-bold text-xs border border-embergold/30 transition-all cursor-pointer text-center"
+                >
+                  Enroll Now • ₦{PRODUCTS_DATA['mysterious-psychology'].price.toLocaleString()}
+                </button>
+              </div>
             </div>
 
             {/* Path 2: Mysterious Marketers and Copywriters */}
-            <div className="bg-slate-900/80 rounded-3xl border border-slate-800 p-8 flex flex-col justify-between hover:border-embergold/40 transition-all shadow-xl relative overflow-hidden group">
+            <div className="bg-slate-900/80 rounded-3xl border border-slate-800 p-6 sm:p-8 flex flex-col justify-between hover:border-embergold/40 transition-all shadow-xl relative overflow-hidden group">
               <div>
-                <span className="text-[10px] font-mono font-bold uppercase text-embergold tracking-widest block mb-4">PATH TWO</span>
-                <h3 className="text-2xl font-extrabold text-white font-display mb-2">Mysterious Marketers & Copywriters</h3>
-                <p className="text-xs font-mono text-embergold/80 mb-6 font-semibold">Write with intention. Market with depth.</p>
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <span className="text-[10px] font-mono font-bold uppercase text-embergold tracking-widest">PATH TWO</span>
+                  <span className="text-xs font-mono font-black text-embergold bg-embergold/10 border border-embergold/25 px-2.5 py-1 rounded-lg">
+                    ₦{PRODUCTS_DATA['mystery-mastery'].price.toLocaleString()}
+                  </span>
+                </div>
+                <h3 className="text-2xl font-extrabold text-white font-display mb-2">Mysterious Marketers &amp; Copywriters</h3>
+                <p className="text-xs font-mono text-embergold/80 mb-5 font-semibold">Write with intention. Market with depth.</p>
                 <p className="text-slate-400 text-sm leading-relaxed mb-6">
                   For those who want to master the craft of persuasive writing and psychology-driven marketing. This community covers copywriting, positioning, brand storytelling, emotional response writing, and the kind of marketing that works not because of tricks but because it genuinely connects with people. Members learn to write copy that converts, build brands that are remembered, and develop a marketing voice that is distinctly their own.
                 </p>
               </div>
-              <button
-                onClick={() => onSwitchView('mystery-mastery')}
-                className="w-full mt-6 py-3 px-5 rounded-xl bg-slate-950 hover:bg-slate-800 text-white font-semibold text-xs border border-slate-800 hover:border-embergold/40 transition-all flex items-center justify-between group-hover:text-embergold cursor-pointer"
-              >
-                <span>Explore Mysterious Marketers & Copywriters</span>
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </button>
+              <div className="space-y-2.5 mt-4">
+                <button
+                  onClick={() => {
+                    onSwitchView('mystery-mastery');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className="w-full py-3 px-5 min-h-[44px] rounded-xl bg-slate-950 hover:bg-slate-800 text-white font-semibold text-xs border border-slate-800 hover:border-embergold/40 transition-all flex items-center justify-between group-hover:text-embergold cursor-pointer"
+                >
+                  <span>Explore Marketing &amp; Copywriting</span>
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1 shrink-0" />
+                </button>
+                <button
+                  onClick={() => onOpenCheckout(PRODUCTS_DATA['mystery-mastery'])}
+                  className="w-full py-3 px-5 min-h-[44px] rounded-xl bg-embergold/15 hover:bg-embergold text-embergold hover:text-obsidian font-bold text-xs border border-embergold/30 transition-all cursor-pointer text-center"
+                >
+                  Enroll Now • ₦{PRODUCTS_DATA['mystery-mastery'].price.toLocaleString()}
+                </button>
+              </div>
             </div>
 
             {/* Path 3: Honest To God Client Acquisition */}
-            <div className="bg-slate-900/80 rounded-3xl border border-slate-800 p-8 flex flex-col justify-between hover:border-embergold/40 transition-all shadow-xl relative overflow-hidden group">
+            <div className="bg-slate-900/80 rounded-3xl border border-slate-800 p-6 sm:p-8 flex flex-col justify-between hover:border-embergold/40 transition-all shadow-xl relative overflow-hidden group">
               <div>
-                <span className="text-[10px] font-mono font-bold uppercase text-embergold tracking-widest block mb-4">PATH THREE</span>
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <span className="text-[10px] font-mono font-bold uppercase text-embergold tracking-widest">PATH THREE</span>
+                  <span className="text-xs font-mono font-black text-embergold bg-embergold/10 border border-embergold/25 px-2.5 py-1 rounded-lg">
+                    ₦{PRODUCTS_DATA['profit-playbook'].price.toLocaleString()}
+                  </span>
+                </div>
                 <h3 className="text-2xl font-extrabold text-white font-display mb-2">Honest To God Client Acquisition</h3>
-                <p className="text-xs font-mono text-embergold/80 mb-6 font-semibold">Build authority. Attract the right clients.</p>
+                <p className="text-xs font-mono text-embergold/80 mb-5 font-semibold">Build authority. Attract the right clients.</p>
                 <p className="text-slate-400 text-sm leading-relaxed mb-6">
                   Client acquisition that does not rely on desperation, cold pitching, or race-to-the-bottom pricing. This community teaches how to position yourself so that the right clients find you, trust you, and want to work with you. It covers authority building, visibility systems, referral architecture, and the long-term strategy behind a sustainable business. Ethical, effective, and built to last.
                 </p>
               </div>
-              <button
-                onClick={() => onSwitchView('profit-playbook')}
-                className="w-full mt-6 py-3 px-5 rounded-xl bg-slate-950 hover:bg-slate-800 text-white font-semibold text-xs border border-slate-800 hover:border-embergold/40 transition-all flex items-center justify-between group-hover:text-embergold cursor-pointer"
-              >
-                <span>Explore Honest To God Client Acquisition</span>
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </button>
+              <div className="space-y-2.5 mt-4">
+                <button
+                  onClick={() => {
+                    onSwitchView('profit-playbook');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className="w-full py-3 px-5 min-h-[44px] rounded-xl bg-slate-950 hover:bg-slate-800 text-white font-semibold text-xs border border-slate-800 hover:border-embergold/40 transition-all flex items-center justify-between group-hover:text-embergold cursor-pointer"
+                >
+                  <span>Explore HTG Client Acquisition</span>
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1 shrink-0" />
+                </button>
+                <button
+                  onClick={() => onOpenCheckout(PRODUCTS_DATA['profit-playbook'])}
+                  className="w-full py-3 px-5 min-h-[44px] rounded-xl bg-embergold/15 hover:bg-embergold text-embergold hover:text-obsidian font-bold text-xs border border-embergold/30 transition-all cursor-pointer text-center"
+                >
+                  Enroll Now • ₦{PRODUCTS_DATA['profit-playbook'].price.toLocaleString()}
+                </button>
+              </div>
             </div>
 
           </div>
 
+          {/* Combined Offer: All Three Programmes */}
+          <div className="mt-10 bg-gradient-to-br from-slate-900 via-slate-900 to-amber-950/20 border-2 border-embergold/40 rounded-3xl p-6 sm:p-8 md:p-10 shadow-2xl shadow-embergold/10">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div className="space-y-3 max-w-2xl text-left">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="px-2.5 py-1 text-[10px] font-mono font-black uppercase tracking-wider bg-embergold text-obsidian rounded-md">
+                    ALL-THREE COMBINED OFFER
+                  </span>
+                  <span className="text-xs font-mono text-emerald-400 font-bold">
+                    Save ₦{((COMBINED_OFFER_PRODUCT.originalPrice || 152000) - COMBINED_OFFER_PRODUCT.price).toLocaleString()}
+                  </span>
+                </div>
+                <h3 className="text-2xl sm:text-3xl font-black text-white font-display">
+                  Unlock All Three Programmes Together
+                </h3>
+                <p className="text-slate-300 text-sm leading-relaxed">
+                  Get complete lifetime access to <strong className="text-white">Psyche Hub (₦47,000)</strong>, <strong className="text-white">Marketing &amp; Copywriting (₦70,000)</strong>, and <strong className="text-white">HTG Client Acquisition (₦35,000)</strong> under one combined package.
+                </p>
+              </div>
 
+              <div className="flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end gap-4 shrink-0">
+                <div className="text-left lg:text-right">
+                  <span className="text-xs font-mono text-slate-400 line-through block">
+                    ₦{(COMBINED_OFFER_PRODUCT.originalPrice || 152000).toLocaleString()} NGN Individual Total
+                  </span>
+                  <div className="text-3xl sm:text-4xl font-black font-mono text-embergold">
+                    ₦{COMBINED_OFFER_PRODUCT.price.toLocaleString()} <span className="text-xs text-slate-300">NGN</span>
+                  </div>
+                </div>
+                <button
+                  onClick={() => onOpenCheckout(COMBINED_OFFER_PRODUCT)}
+                  className="w-full sm:w-auto py-3.5 px-7 min-h-[48px] rounded-xl font-black text-sm bg-embergold hover:bg-embergold/90 text-obsidian shadow-lg shadow-embergold/20 transition-all cursor-pointer inline-flex items-center justify-center gap-2 active:scale-[0.99]"
+                >
+                  <Crown className="w-4 h-4 shrink-0" />
+                  <span>Get All 3 Programmes • ₦{COMBINED_OFFER_PRODUCT.price.toLocaleString()}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Optional Learning-Earning Method Callout */}
+          <div className="mt-8 bg-gradient-to-r from-slate-900 via-yellow-950/20 to-slate-900 border border-slate-800 hover:border-embergold/30 rounded-3xl p-6 md:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+            <div className="text-left">
+              <span className="px-2 py-0.5 text-[9px] font-mono font-bold uppercase tracking-wider bg-embergold text-obsidian rounded mb-2 inline-block">
+                LEARNING-EARNING PORTAL
+              </span>
+              <h3 className="text-lg font-bold text-white font-display mb-1">
+                Looking for the 500k Affiliate Structure?
+              </h3>
+              <p className="text-slate-400 text-xs">
+                Resell elite digital systems and keep 100% of your earnings above product base costs. Apply advanced marketing in real-time.
+              </p>
+            </div>
+            <button
+              onClick={() => {
+                onSwitchView('affiliate-structure');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="w-full sm:w-auto py-3 px-6 min-h-[44px] rounded-xl font-bold text-xs bg-embergold hover:bg-embergold/90 text-obsidian shadow-lg shadow-embergold/10 transition-all cursor-pointer inline-flex items-center justify-center gap-2 group shrink-0"
+            >
+              <span>Explore 500k Affiliate Structure</span>
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+            </button>
+          </div>
 
         </div>
       </section>
 
       {/* 7. WHY MEMBERS STAY SECTION */}
-      <section id="why-members-stay" className="py-24 bg-obsidian border-b border-slate-900/80">
+      <section id="why-members-stay" className="py-16 sm:py-24 bg-obsidian border-b border-slate-900/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto mb-16">
             
@@ -514,7 +624,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onSwitchView, onOpenJoinModa
       </section>
 
       {/* 8. MEET THE FOUNDERS SECTION */}
-      <section id="meet-founder" className="py-24 bg-slate-950/40 border-b border-slate-900/80">
+      <section id="meet-founder" className="py-16 sm:py-24 bg-slate-950/40 border-b border-slate-900/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <span className="text-embergold font-mono text-xs uppercase tracking-widest font-bold block mb-4">
@@ -610,7 +720,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onSwitchView, onOpenJoinModa
             Begin Your Journey
           </span>
 
-          <h2 className="text-4xl md:text-6xl font-black text-white tracking-tight mb-6 font-display">
+          <h2 className="text-3xl sm:text-4xl md:text-6xl font-black text-white tracking-tight mb-6 font-display">
             You have found something <br className="hidden md:inline" />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-embergold to-amber-200">built differently.</span>
           </h2>
@@ -629,9 +739,9 @@ export const HomeView: React.FC<HomeViewProps> = ({ onSwitchView, onOpenJoinModa
 
           <button
             onClick={onOpenJoinModal}
-            className="py-5 px-12 rounded-2xl font-extrabold text-lg bg-embergold hover:bg-embergold/90 text-obsidian shadow-2xl shadow-embergold/30 transition-all active:scale-[0.99] cursor-pointer inline-flex items-center gap-3 font-display"
+            className="w-full sm:w-auto py-4 sm:py-5 px-8 sm:px-12 min-h-[52px] rounded-2xl font-extrabold text-base sm:text-lg bg-embergold hover:bg-embergold/90 text-obsidian shadow-2xl shadow-embergold/30 transition-all active:scale-[0.99] cursor-pointer inline-flex items-center justify-center gap-3 font-display"
           >
-            <Sparkles className="w-6 h-6 fill-obsidian" />
+            <Sparkles className="w-5 h-5 sm:w-6 sm:h-6 fill-obsidian shrink-0" />
             Begin Your Journey
           </button>
 
@@ -658,15 +768,15 @@ export const HomeView: React.FC<HomeViewProps> = ({ onSwitchView, onOpenJoinModa
             </p>
             
             <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-slate-500 font-mono mb-6">
-              <span className="hover:text-embergold transition-colors cursor-pointer" onClick={() => onSwitchView('mysterious-psychology')}>Mysterious Psychology</span>
-              <span>|</span>
-              <span className="hover:text-embergold transition-colors cursor-pointer" onClick={() => onSwitchView('mystery-mastery')}>Mysterious Marketers and Copywriters</span>
-              <span>|</span>
-              <span className="hover:text-embergold transition-colors cursor-pointer" onClick={() => onSwitchView('profit-playbook')}>Honest To God Client Acquisition</span>
+              <span className="hover:text-embergold transition-colors cursor-pointer" onClick={() => { onSwitchView('mysterious-psychology'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>Mysterious Psychology</span>
+              <span className="hidden sm:inline">|</span>
+              <span className="hover:text-embergold transition-colors cursor-pointer" onClick={() => { onSwitchView('mystery-mastery'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>Mysterious Marketers and Copywriters</span>
+              <span className="hidden sm:inline">|</span>
+              <span className="hover:text-embergold transition-colors cursor-pointer" onClick={() => { onSwitchView('profit-playbook'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>Honest To God Client Acquisition</span>
             </div>
 
-            <p className="text-[10px] text-slate-600 font-mono max-w-2xl mx-auto leading-relaxed">
-              Founded by Sagacious Tehilla | Africa's Leading Community for Human Influence, Psychology, Marketing, Persuasion and Business Growth
+            <p className="text-[11px] text-slate-500 font-mono max-w-2xl mx-auto leading-relaxed">
+              sage.mysterycommunity.com | Founded by Sagacious Tehilla | Africa's Leading Community for Human Influence, Psychology, Marketing, Persuasion and Business Growth
             </p>
           </div>
 

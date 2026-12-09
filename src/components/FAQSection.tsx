@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ChevronDown, HelpCircle } from 'lucide-react';
 import { FAQ } from '../types';
+import { SITE_CONFIG } from '../config/site';
 
 interface FAQSectionProps {
   title?: string;
@@ -72,7 +73,16 @@ export const FAQSection: React.FC<FAQSectionProps> = ({
 
         <div className="mt-12 p-6 rounded-2xl bg-slate-900/40 border border-slate-800/80 text-center">
           <p className="text-sm text-slate-400">
-            Still have a specific question? Email our executive concierge at <strong className="text-emerald-400 font-medium">mmcsupport123@gmail.com</strong> for a 2-hour turnaround response.
+            Still have a specific question?{' '}
+            <a
+              href={SITE_CONFIG.whatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-emerald-400 hover:text-emerald-300 font-semibold underline underline-offset-4"
+            >
+              Message {SITE_CONFIG.ownerShortName} on WhatsApp
+            </a>{' '}
+            for fast personal assistance.
           </p>
         </div>
       </div>

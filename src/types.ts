@@ -1,4 +1,4 @@
-export type ViewId = 'home' | 'mystery-mastery' | 'mysterious-psychology' | 'profit-playbook';
+export type ViewId = 'home' | 'mystery-mastery' | 'mysterious-psychology' | 'profit-playbook' | 'affiliate-structure';
 
 export interface Testimonial {
   id: string;
@@ -59,7 +59,6 @@ export interface Product {
   testimonials: Testimonial[];
   faqs: FAQ[];
   ctaButtonText: string;
-  link?: string;
 }
 
 export interface CommunityStat {

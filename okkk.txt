@@ -1,0 +1,287 @@
+PROJECT: SAGE MYSTERY COMMUNITY
+Website Replication, Customization & Responsiveness Optimization
+I want you to work on this existing website codebase to create a personalized version of the Mystery Community website for Sagacious.
+
+This project is based on an existing Mystery Community website. The intention is to replicate the existing website's structure, design direction, content organization, user experience and functionality while making specific modifications for a different owner.
+
+This is NOT a request to create a completely new website.
+
+I want a clean, professional and properly optimized replication of the existing website, with only the necessary changes implemented.
+
+1. FIRST: UNDERSTAND THE EXISTING CODEBASE
+Before making any changes, thoroughly inspect the entire project.
+
+Understand:
+
+The existing frontend framework and project structure.
+All pages and routes.
+Existing components and reusable sections.
+Navigation and footer.
+Existing content and page hierarchy.
+Payment and checkout implementation.
+WhatsApp integrations.
+Responsive styling and breakpoints.
+Existing assets, images, fonts and icons.
+Any backend or configuration dependencies required for the website to function.
+Identify how the existing website works before modifying anything.
+
+Do not immediately start replacing components or rewriting files.
+
+Preserve the existing implementation wherever possible.
+
+2. WEBSITE REPLICATION
+The existing website should serve as the primary design and structural reference.
+
+Replicate its:
+
+Overall visual identity and design direction.
+Page structure and section arrangement.
+Navigation system.
+Hero section.
+Typography hierarchy.
+Colour scheme.
+Background treatments.
+Cards and content layouts.
+Buttons and interactive elements.
+Payment section.
+Footer.
+Existing animations and transitions.
+General user experience.
+Maintain the original website's visual consistency.
+
+Do not introduce a completely different design system.
+
+Do not remove sections simply because you think they are unnecessary.
+
+Do not replace existing content with generic AI-generated marketing copy.
+
+Where the original website contains content that is still relevant, preserve it.
+
+The objective is to make this look and function like a personalized version of the original Mystery Community website, not an unrelated template.
+
+3. WEBSITE IDENTITY
+This version belongs to Sagacious.
+
+Use the following domain as the intended website identity:
+
+sage.mysterycommunity.com
+
+Ensure that existing references to the original owner's personal identity, contact information, payment information or branding are updated only where necessary to reflect Sagacious.
+
+Do not unnecessarily change the Mystery Community identity or the existing community positioning.
+
+4. PAYMENT ACCOUNT UPDATE
+This is one of the most important modifications.
+
+Replace the existing payment account details throughout the website with:
+
+Bank: OPay
+
+Account Number: 9042447293
+
+Account Name: Chidiebube Nicholas Divine
+
+Requirements:
+
+Remove the previous Moniepoint account details.
+Ensure OPay is the displayed payment method.
+Update every relevant payment section and payment instruction.
+Ensure the account number is accurate.
+Preserve or implement a functional copy-account-number button.
+Ensure the copy functionality works on mobile and desktop.
+Remove outdated payment information wherever it appears.
+Check that no previous account details remain hidden in another page, component or configuration.
+Do not introduce a new payment gateway or unnecessarily change the existing payment process.
+
+5. PRICING UPDATES
+Update the individual programme prices as follows:
+
+Programme	Price
+HTG	₦35,000
+Psyche Hub	₦47,000
+Marketing and Copywriting	₦70,000
+There is also a combined offer:
+
+All three programmes: ₦110,000.
+
+The combined offer should be presented only where the existing website already has an appropriate general package or combined-offer section.
+
+Do not randomly insert the bundle offer into individual programme sections.
+
+Do not confuse the individual programme prices with the combined offer.
+
+Ensure all displayed prices, payment instructions and relevant references are consistent.
+
+6. WHATSAPP INTEGRATION
+Sagacious's WhatsApp contact link is:
+
+https://wa.link/9yomlb
+
+Replace the relevant existing owner's WhatsApp contact and payment-confirmation destinations with this link.
+
+Requirements:
+
+Update relevant WhatsApp contact buttons.
+Update payment-confirmation buttons.
+Update any existing WhatsApp enquiry links.
+Remove outdated WhatsApp destinations belonging to the previous owner.
+Ensure the supplied link opens correctly.
+Preserve the existing button styling and placement.
+Do not create unnecessary additional WhatsApp buttons.
+
+7. CUSTOMER ORDER AND PAYMENT JOURNEY
+Inspect the existing customer journey and ensure it works correctly.
+
+The intended journey is:
+
+Visitor explores the website.
+Visitor selects a programme or clicks an order button.
+Visitor is directed to the appropriate payment section.
+Visitor sees the correct programme price and OPay account details.
+Visitor copies the account number and makes payment.
+Visitor clicks the WhatsApp payment-confirmation button.
+Visitor continues the enrolment process through Sagacious's WhatsApp.
+IMPORTANT:
+
+Order buttons must not redirect visitors directly to WhatsApp before they reach the payment section.
+
+The WhatsApp link should be used at the appropriate point inside the payment section, after the payment instructions.
+
+Ensure this journey is consistent throughout the website.
+
+8. COMPLETE RESPONSIVENESS OPTIMIZATION
+The existing website needs a proper responsiveness audit.
+
+I do not want a website that only looks good on desktop.
+
+Inspect every page, component and section and optimize the entire website for:
+
+Small Android smartphones.
+Standard smartphones.
+Large smartphones.
+Tablets.
+Laptops.
+Desktop monitors.
+Pay particular attention to:
+
+Navigation and mobile menu behaviour.
+Hero section layouts.
+Text sizing and wrapping.
+Image dimensions and positioning.
+Cards and grids.
+Buttons and CTA placement.
+Forms and input fields.
+Pricing sections.
+Payment details.
+Footer layouts.
+Section spacing and alignment.
+Fix:
+
+Horizontal overflow.
+Content extending beyond screen boundaries.
+Overlapping text and elements.
+Images with incorrect proportions.
+Buttons that are difficult to tap.
+Inconsistent spacing.
+Broken mobile navigation.
+Sections that become squeezed or distorted on smaller screens.
+Use appropriate responsive CSS, flexible layouts, fluid typography and sensible breakpoints.
+
+The website should feel intentionally designed for mobile devices rather than simply compressed to fit smaller screens.
+
+Preserve the desktop experience while improving mobile and tablet layouts.
+
+9. VISUAL POLISH AND QUALITY
+While inspecting the website, identify obvious implementation issues that affect its professional appearance.
+
+Fix issues such as:
+
+Inconsistent spacing.
+Misaligned elements.
+Uneven section padding.
+Inconsistent button dimensions.
+Broken image rendering.
+Unnecessary scrollbars.
+Poor text contrast.
+Inconsistent typography.
+Visual defects in cards and containers.
+Broken hover or interactive states.
+Keep the existing design language.
+
+I want the finished website to look clean, polished, consistent and professionally implemented.
+
+Do not introduce unnecessary animations, decorative elements or design changes simply to make the website look different.
+
+10. TECHNICAL REQUIREMENTS
+Preserve the existing framework and project architecture.
+Reuse existing components wherever possible.
+Avoid unnecessary dependencies.
+Do not break existing routes.
+Do not remove working functionality.
+Keep the code organized and maintainable.
+Ensure all internal links work.
+Ensure all external links point to the correct destinations.
+Check for console errors.
+Check for broken assets.
+Ensure the website builds successfully.
+Avoid hardcoding duplicate payment information in multiple places when a shared configuration or reusable component is practical.
+Do not expose API keys, secrets or private configuration values.
+Do not make changes to backend services or database structures unless they are genuinely necessary for the requested functionality.
+
+11. FINAL TESTING
+Before considering the task complete, perform a thorough audit.
+
+Verify the following:
+
+Website
+
+All existing pages load.
+Navigation works.
+Existing sections are preserved.
+No broken images or assets.
+No broken internal links.
+Payment
+
+OPay is displayed correctly.
+Account number is 9042447293.
+Account name is Chidiebube Nicholas Divine.
+Copy-account-number functionality works.
+Individual programme prices are correct.
+Combined offer is correctly represented where applicable.
+WhatsApp
+
+All relevant contact buttons use https://wa.link/9yomlb.
+Payment-confirmation button works.
+No outdated owner WhatsApp links remain.
+Customer Journey
+
+Order buttons lead to the payment section.
+Visitors are not redirected directly to WhatsApp before payment.
+Payment instructions are visible.
+WhatsApp is accessible after the payment instructions.
+Responsiveness
+
+Test all major sections at mobile, tablet and desktop widths.
+Check for horizontal scrolling.
+Check text wrapping and element alignment.
+Check button accessibility and mobile navigation.
+Technical
+
+Run the available build and validation commands.
+Fix errors introduced by your modifications.
+Confirm the project is ready for deployment.
+12. MOST IMPORTANT INSTRUCTION
+Do not over-engineer this project.
+
+Do not interpret this task as permission to redesign the entire website.
+
+The existing website is the foundation. Preserve what already works and modify only what needs to change.
+
+I want a faithful, high-quality replication personalized for Sagacious, with the correct OPay account, updated programme prices, correct WhatsApp integration, a functional payment journey and significantly improved responsiveness.
+
+Work directly on the existing codebase.
+
+Inspect first, plan the changes, implement them carefully, and test the finished result.
+
+Do not stop after providing an audit or recommendations. Complete the actual implementation.
+

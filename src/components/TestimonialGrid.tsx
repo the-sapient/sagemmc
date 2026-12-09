@@ -10,8 +10,8 @@ interface TestimonialGridProps {
 
 export const TestimonialGrid: React.FC<TestimonialGridProps> = ({ 
   testimonials, 
-  heading = "Verified Creator Proof", 
-  subheading = "Don't just take our word for it. Read verified reports from solopreneurs inside the collective." 
+  heading = "Verified Member Proof", 
+  subheading = "Don't just take our word for it. Read verified reports from members inside the community." 
 }) => {
   return (
     <section className="py-20 bg-slate-900/50 border-y border-slate-900">

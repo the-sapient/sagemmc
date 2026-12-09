@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { Product, ViewId } from '../types';
 import { motion } from 'motion/react';
+import { OPayPaymentSection } from './OPayPaymentSection';
 
 // Import images to ensure Vite bundles them and resolves paths correctly
 import mysteriousPsychologyFlyer from '../assets/images/mysterious_psychology_flyer_1782835277345.jpg';
@@ -52,7 +53,7 @@ export const MysteriousPsychologyProductView: React.FC<MysteriousPsychologyProdu
             </span>
             <button
               onClick={() => onOpenCheckout(product)}
-              className="py-2.5 px-5 rounded-xl font-black text-xs bg-embergold hover:bg-embergold/90 text-obsidian shadow-md transition-all cursor-pointer active:scale-95"
+              className="py-2.5 px-4 sm:px-5 min-h-[40px] rounded-xl font-black text-xs bg-embergold hover:bg-embergold/90 text-obsidian shadow-md transition-all cursor-pointer active:scale-95 whitespace-nowrap"
             >
               Secure My Lifetime Seat
             </button>
@@ -171,10 +172,10 @@ export const MysteriousPsychologyProductView: React.FC<MysteriousPsychologyProdu
               <div className="pt-4 space-y-3">
                 <button
                   onClick={() => onOpenCheckout(product)}
-                  className="w-full py-4 px-8 rounded-2xl font-black text-base sm:text-lg bg-embergold hover:bg-embergold/90 text-obsidian shadow-xl shadow-embergold/20 transition-all cursor-pointer flex items-center justify-center gap-2 active:scale-95"
+                  className="w-full py-4 px-5 sm:px-8 min-h-[48px] rounded-2xl font-black text-sm sm:text-lg bg-embergold hover:bg-embergold/90 text-obsidian shadow-xl shadow-embergold/20 transition-all cursor-pointer flex items-center justify-center gap-2 text-center active:scale-95"
                 >
-                  <Sparkles className="w-5 h-5 fill-obsidian" />
-                  I am 18 and above. Join the Community - ₦27,000
+                  <Sparkles className="w-5 h-5 fill-obsidian shrink-0" />
+                  <span>I am 18 and above. Join the Community - {product.currencySymbol || '₦'}{product.price.toLocaleString()}</span>
                 </button>
                 <div className="flex items-center justify-center gap-4 text-[11px] text-slate-500 font-mono">
                   <span>🔞 For Adults Only (18+)</span>
@@ -193,7 +194,7 @@ export const MysteriousPsychologyProductView: React.FC<MysteriousPsychologyProdu
       <section className="py-20 bg-slate-900/40 border-b border-slate-900">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-slate-900 border border-slate-800 rounded-3xl p-8 text-center space-y-6 shadow-xl relative overflow-hidden">
-            <div className="absolute top-0 right-0 bg-red-500/10 text-red-400 text-[10px] font-mono uppercase px-3 py-1 rounded-bl-xl border-l border-b border-red-500/20">
+            <div className="inline-block sm:absolute sm:top-0 sm:right-0 bg-red-500/10 text-red-400 text-[10px] font-mono uppercase px-3 py-1 rounded-full sm:rounded-none sm:rounded-bl-xl border border-red-500/20 sm:border-t-0 sm:border-r-0">
               MANDATORY INTEGRITY CHECK
             </div>
             
@@ -231,7 +232,7 @@ export const MysteriousPsychologyProductView: React.FC<MysteriousPsychologyProdu
               >
                 <p className="text-embergold font-bold">🎯 The Invisible Wall Is Real:</p>
                 <p>
-                  Looking back, the signs of hesitation, resistance, or dishonesty were always there. You just did not know what to look for. If any of that sounds familiar, the **Mysterious Psychology Community** was built precisely for you.
+                  Looking back, the signs of hesitation, resistance, or dishonesty were always there. You just did not know what to look for. If any of that sounds familiar, the <strong className="text-white">Mysterious Psychology Community</strong> was built precisely for you.
                 </p>
               </motion.div>
             )}
@@ -257,7 +258,7 @@ export const MysteriousPsychologyProductView: React.FC<MysteriousPsychologyProdu
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
             <div className="space-y-4">
               <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                Most people learn **surface-level persuasion**. They memorize scripts, tactical shortcuts, and copy templates. Then, they apply those rigid tactics to human beings they do not actually understand.
+                Most people learn <strong className="text-white">surface-level persuasion</strong>. They memorize scripts, tactical shortcuts, and copy templates. Then, they apply those rigid tactics to human beings they do not actually understand.
               </p>
               <p className="text-red-400 font-bold text-sm sm:text-base">
                 That is a VERY big problem.
@@ -315,7 +316,7 @@ export const MysteriousPsychologyProductView: React.FC<MysteriousPsychologyProdu
               </p>
               
               <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                It was that I always looked back and realized **the signals were right there**. I just did not know what to look for. In 2021, after a devastating manipulation situation affecting someone I cared about, I decided to understand human behavior properly. Not from YouTube videos or self-help blogs, but from the raw source.
+                It was that I always looked back and realized <strong className="text-white">the signals were right there</strong>. I just did not know what to look for. In 2021, after a devastating manipulation situation affecting someone I cared about, I decided to understand human behavior properly. Not from YouTube videos or self-help blogs, but from the raw source.
               </p>
 
               <blockquote className="border-l-4 border-embergold pl-4 text-slate-300 italic text-sm sm:text-base my-4">
@@ -360,7 +361,7 @@ export const MysteriousPsychologyProductView: React.FC<MysteriousPsychologyProdu
               From Personal Protection to over 6,000 Sales in Copywriting
             </h4>
             <p className="text-slate-300 text-sm leading-relaxed max-w-2xl mx-auto">
-              By 2023, I had applied these same deep psychological principles to sales and copywriting. The results were immediate and difficult to ignore, helping me and my active clients sell **over 6,000 copies of digital products** across various niches. Not because the products were flawless, but because the communication was grounded in how humans actually make decisions.
+              By 2023, I had applied these same deep psychological principles to sales and copywriting. The results were immediate and difficult to ignore, helping me and my active clients sell <strong className="text-white">over 6,000 copies of digital products</strong> across various niches. Not because the products were flawless, but because the communication was grounded in how humans actually make decisions.
             </p>
           </div>
 
@@ -394,19 +395,19 @@ export const MysteriousPsychologyProductView: React.FC<MysteriousPsychologyProdu
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-300 pt-4">
               <div className="flex items-center gap-3 bg-slate-950 p-4 rounded-xl border border-slate-800/80">
                 <Check className="w-5 h-5 text-embergold shrink-0" />
-                <span>You watch **real video recordings** of psychology in action.</span>
+                <span>You watch <strong className="text-white">real video recordings</strong> of psychology in action.</span>
               </div>
               <div className="flex items-center gap-3 bg-slate-950 p-4 rounded-xl border border-slate-800/80">
                 <Check className="w-5 h-5 text-embergold shrink-0" />
-                <span>You see **real screenshots** of actual techniques converting.</span>
+                <span>You see <strong className="text-white">real screenshots</strong> of actual techniques converting.</span>
               </div>
               <div className="flex items-center gap-3 bg-slate-950 p-4 rounded-xl border border-slate-800/80">
                 <Check className="w-5 h-5 text-embergold shrink-0" />
-                <span>You listen to **real audio files** identifying text scammers.</span>
+                <span>You listen to <strong className="text-white">real audio files</strong> identifying text scammers.</span>
               </div>
               <div className="flex items-center gap-3 bg-slate-950 p-4 rounded-xl border border-slate-800/80">
                 <Check className="w-5 h-5 text-embergold shrink-0" />
-                <span>You watch **unscripted demonstrations** showing raw intent.</span>
+                <span>You watch <strong className="text-white">unscripted demonstrations</strong> showing raw intent.</span>
               </div>
             </div>
 
@@ -432,7 +433,7 @@ export const MysteriousPsychologyProductView: React.FC<MysteriousPsychologyProdu
               </h2>
 
               <p className="text-slate-300 text-sm sm:text-base leading-relaxed text-center max-w-2xl mx-auto">
-                My name is **Sagacious Tehilla**. I am a psychology-oriented marketing copywriter, the first of that positioning in Africa. 
+                My name is <strong className="text-white">Sagacious Tehilla</strong>. I am a psychology-oriented marketing copywriter, the first of that positioning in Africa. 
               </p>
 
               <div className="space-y-3.5 text-slate-300 text-xs sm:text-sm max-w-2xl mx-auto">
@@ -440,13 +441,13 @@ export const MysteriousPsychologyProductView: React.FC<MysteriousPsychologyProdu
                   <div className="w-5 h-5 rounded-full bg-embergold/10 text-embergold flex items-center justify-center shrink-0 mt-0.5">
                     <Check className="w-3 h-3" />
                   </div>
-                  <p>Worked directly with companies including **Brandevo, Maarketplaace Technologies, KMU, Zing Luxury, Newton Academy, and Baggyt**.</p>
+                  <p>Worked directly with companies including <strong className="text-white">Brandevo, Maarketplaace Technologies, KMU, Zing Luxury, Newton Academy, and Baggyt</strong>.</p>
                 </div>
                 <div className="flex items-start gap-3 text-left">
                   <div className="w-5 h-5 rounded-full bg-embergold/10 text-embergold flex items-center justify-center shrink-0 mt-0.5">
                     <Check className="w-3 h-3" />
                   </div>
-                  <p>Trained over **50 active coaches and marketers** directly on advanced psychology, conversion copywriting, and influence principles.</p>
+                  <p>Trained over <strong className="text-white">50 active coaches and marketers</strong> directly on advanced psychology, conversion copywriting, and influence principles.</p>
                 </div>
                 <div className="flex items-start gap-3 text-left">
                   <div className="w-5 h-5 rounded-full bg-embergold/10 text-embergold flex items-center justify-center shrink-0 mt-0.5">
@@ -457,7 +458,7 @@ export const MysteriousPsychologyProductView: React.FC<MysteriousPsychologyProdu
               </div>
 
               {/* Endorsement Quote */}
-              <div className="bg-slate-900 border border-slate-800 p-4.5 rounded-2xl text-xs text-slate-400 italic text-center max-w-2xl mx-auto">
+              <div className="bg-slate-900 border border-slate-800 p-4 sm:p-5 rounded-2xl text-xs text-slate-400 italic text-center max-w-2xl mx-auto">
                 "This guy just exposed some crazy psyche secrets you won't find in most books."
                 <span className="text-white block font-sans font-bold not-italic mt-1 text-[11px]">— Michael Damilola, Respected Nigerian Copywriter</span>
               </div>
@@ -746,25 +747,27 @@ export const MysteriousPsychologyProductView: React.FC<MysteriousPsychologyProdu
             Ready to become a master student of human behaviour?
           </h2>
           
-          <div className="max-w-2xl mx-auto bg-slate-950 p-6 rounded-2xl border border-slate-800 text-slate-300 text-sm sm:text-base leading-relaxed text-left relative">
-            <span className="absolute top-3 right-4 font-mono font-bold text-[11px] text-embergold bg-embergold/10 px-2 py-0.5 rounded border border-embergold/20">PRICING CLARITY</span>
-            <p className="mt-2 font-medium">
-              The total value of everything inside is over **₦107,700 NGN**. The foundational book alone previously sold at **₦50,000 NGN**.
+          <div className="max-w-2xl mx-auto bg-slate-950 p-6 sm:p-8 rounded-2xl border border-slate-800 text-slate-300 text-sm sm:text-base leading-relaxed text-left">
+            <span className="inline-block font-mono font-bold text-[11px] text-embergold bg-embergold/10 px-2.5 py-1 rounded border border-embergold/20 mb-3">
+              PRICING CLARITY
+            </span>
+            <p className="font-medium">
+              The total value of everything inside is over <strong className="text-white">₦107,700 NGN</strong>. The foundational book alone previously sold at <strong className="text-white">₦50,000 NGN</strong>.
             </p>
             <div className="mt-4 space-y-1 font-mono text-xs sm:text-sm text-red-400/80">
+              <p>✕ Not 107,700 NGN</p>
               <p>✕ Not 70,000 NGN</p>
-              <p>✕ Not 50,000 NGN</p>
-              <p>✕ Not 45,000 NGN</p>
+              <p>✕ Not 55,000 NGN</p>
             </div>
             <p className="mt-4 font-extrabold text-white text-base sm:text-lg">
-              Your investment to join the Mysterious Psychology Community today with lifetime access is just <span className="text-embergold font-black">₦27,000 NGN</span>.
+              Your investment to join the Mysterious Psychology Community today with lifetime access is just <span className="text-embergold font-black">{product.currencySymbol || '₦'}{product.price.toLocaleString()} {product.currencySuffix || 'NGN'}</span>.
             </p>
           </div>
 
           <div className="pt-4 max-w-md mx-auto space-y-4">
             <button
               onClick={() => onOpenCheckout(product)}
-              className="w-full py-4.5 px-8 rounded-2xl font-black text-sm sm:text-base uppercase tracking-wider bg-embergold hover:bg-embergold/90 text-obsidian shadow-2xl shadow-embergold/20 active:scale-[0.98] transition-all cursor-pointer"
+              className="w-full py-4 px-6 sm:px-8 min-h-[48px] rounded-2xl font-black text-sm sm:text-base uppercase tracking-wider bg-embergold hover:bg-embergold/90 text-obsidian shadow-2xl shadow-embergold/20 active:scale-[0.98] transition-all cursor-pointer"
             >
               TAP HERE TO JOIN MYSTERIOUS PSYCHOLOGY NOW →
             </button>
@@ -774,6 +777,14 @@ export const MysteriousPsychologyProductView: React.FC<MysteriousPsychologyProdu
           </div>
         </div>
       </section>
+
+      {/* 11. OPAY BANK TRANSFER & WHATSAPP CONFIRMATION */}
+      <OPayPaymentSection
+        programmeName={product.name}
+        amount={product.price}
+        currencySymbol={product.currencySymbol}
+        currencySuffix={product.currencySuffix}
+      />
 
     </div>
   );
